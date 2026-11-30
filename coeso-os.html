@@ -104,17 +104,17 @@
 
   /* KANBAN */
   .kanban { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 8px; }
-  .kanban-col { min-width: 256px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+  .kanban-col { min-width: 256px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: var(--radius); padding: 12px; }
   .kanban-col-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-  .kanban-col-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
-  .kanban-count { background: var(--surface2); color: var(--text2); font-size: 10px; padding: 2px 6px; border-radius: 99px; font-weight: 600; }
-  .kanban-card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 11px 13px; margin-bottom: 8px; cursor: grab; transition: border-color 0.15s, box-shadow 0.15s, opacity 0.15s; user-select: none; }
-  .kanban-card:hover { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(96,165,250,.15); }
+  .kanban-col-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #64748B; }
+  .kanban-count { background: #E2E8F0; color: #64748B; font-size: 10px; padding: 2px 7px; border-radius: 99px; font-weight: 700; }
+  .kanban-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; cursor: grab; transition: border-color 0.15s, box-shadow 0.15s, opacity 0.15s; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .kanban-card:hover { border-color: #2563EB; box-shadow: 0 2px 8px rgba(37,99,235,.12); }
   .kanban-card.dragging { opacity: 0.35; cursor: grabbing; }
-  .kanban-col.drag-over { background: rgba(96,165,250,.05); border-color: rgba(96,165,250,.4); }
+  .kanban-col.drag-over { background: #EFF6FF; border-color: #BFDBFE; }
   .kanban-drop-zone { min-height: 50px; border-radius: var(--radius-sm); }
-  .kanban-card-title { font-size: 13px; font-weight: 500; margin-bottom: 6px; }
-  .kanban-card-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--text2); }
+  .kanban-card-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #1E293B; }
+  .kanban-card-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #64748B; }
 
   /* PIPELINE */
   .pipeline { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
