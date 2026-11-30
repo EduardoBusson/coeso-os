@@ -5,126 +5,122 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Coeso | Portal de Gestão</title>
 <style>
-/* ============================================================
-   VARIABLES
-   ============================================================ */
-:root {
-  --bg:        #F0F4F8;
-  --surface:   #FFFFFF;
-  --surface2:  #F7F9FC;
-  --border:    #E5E9EF;
-  --border2:   #EEF2F7;
-  --accent:    #2563EB;
-  --accent-lt: #EFF6FF;
-  --accent-dk: #1D4ED8;
-  --green:     #10B981;
-  --green-lt:  #ECFDF5;
-  --orange:    #F97316;
-  --orange-lt: #FFF7ED;
-  --red:       #EF4444;
-  --red-lt:    #FEF2F2;
-  --purple:    #8B5CF6;
-  --purple-lt: #F5F3FF;
-  --yellow:    #F59E0B;
-  --yellow-lt: #FFFBEB;
-  --text:      #111827;
-  --text2:     #6B7280;
-  --text3:     #9CA3AF;
-  --shadow:    0 1px 3px rgba(0,0,0,0.07),0 1px 2px rgba(0,0,0,0.05);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
-  --r:         10px;
-  --rsm:       7px;
-  --rlg:       14px;
-  --sw:        240px;
+:root{
+  --bg:#F0F4F8;
+  --surface:#FFFFFF;
+  --surface2:#F7F9FC;
+  --border:#E5E9EF;
+  --border2:#EEF2F7;
+  --accent:#2563EB;
+  --accent-lt:#EFF6FF;
+  --accent-dk:#1D4ED8;
+  --green:#10B981;
+  --green-lt:#ECFDF5;
+  --orange:#F97316;
+  --orange-lt:#FFF7ED;
+  --red:#EF4444;
+  --red-lt:#FEF2F2;
+  --purple:#8B5CF6;
+  --purple-lt:#F5F3FF;
+  --yellow:#F59E0B;
+  --yellow-lt:#FFFBEB;
+  --text:#111827;
+  --text2:#6B7280;
+  --text3:#9CA3AF;
+  --shadow:0 1px 3px rgba(0,0,0,0.07),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 16px rgba(0,0,0,0.09);
+  --r:12px;
+  --rsm:8px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',system-ui,sans-serif;font-size:14px;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+html{height:100%}
+body{min-height:100%;font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',system-ui,sans-serif;font-size:14px;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
 button{cursor:pointer;font-family:inherit;border:none;outline:none;background:none}
-input,textarea,select{font-family:inherit;outline:none}
+input,textarea,select{font-family:inherit;outline:none;box-sizing:border-box}
 a{text-decoration:none;color:inherit}
 ul{list-style:none}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
 
-/* ============================================================
-   LAYOUT
-   ============================================================ */
-#app{display:flex;height:100vh;overflow:hidden}
+/* ===== LOGIN ===== */
+#login-screen{display:none;position:fixed;inset:0;z-index:9999;background:var(--bg);flex-direction:column;align-items:center;justify-content:center}
+.li-box{width:100%;max-width:360px;padding:0 20px}
+.li-logo{text-align:center;margin-bottom:28px}
+.li-ic{width:52px;height:52px;background:var(--accent);border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.li-name{font-size:22px;font-weight:800;color:var(--text);letter-spacing:-.5px}
+.li-sub{font-size:11px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-top:3px}
+.li-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:28px 24px;box-shadow:var(--shadow-md)}
+.li-err{color:var(--red);font-size:12px;text-align:center;margin-top:10px;min-height:16px}
 
-/* ============================================================
-   SIDEBAR
-   ============================================================ */
-#sidebar{width:var(--sw);min-width:var(--sw);background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden}
-.sb-logo{display:flex;align-items:center;gap:10px;padding:18px 16px 14px;border-bottom:1px solid var(--border2)}
-.sb-logo-ic{width:34px;height:34px;background:var(--accent);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.sb-logo-name{font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.3px}
-.sb-logo-sub{font-size:9px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase}
-.sb-nav{flex:1;padding:8px 10px;display:flex;flex-direction:column}
-.sb-label{font-size:10px;font-weight:700;color:var(--text3);letter-spacing:1px;text-transform:uppercase;padding:12px 8px 4px}
-.nav-item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;cursor:pointer;color:var(--text2);font-size:13px;font-weight:500;transition:all .1s;user-select:none}
-.nav-item:hover{background:var(--surface2);color:var(--text)}
-.nav-item.active{background:var(--accent-lt);color:var(--accent);font-weight:600}
-.nav-ic{font-size:15px;width:20px;text-align:center;flex-shrink:0}
-.nav-badge{margin-left:auto;background:var(--red);color:#fff;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 5px}
-.sb-footer{padding:11px 14px;border-top:1px solid var(--border2);display:flex;align-items:center;gap:10px}
-.sb-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
-.sb-uname{font-size:12px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sb-urole{font-size:10px;color:var(--text3);text-transform:capitalize}
-.sb-logout{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:7px;color:var(--text3);transition:all .1s;font-size:14px}
-.sb-logout:hover{background:var(--red-lt);color:var(--red)}
+/* ===== TOP NAV ===== */
+#topnav{position:fixed;top:0;left:0;right:0;height:56px;background:var(--surface);border-bottom:1px solid var(--border);display:none;align-items:center;padding:0 20px;gap:0;z-index:500;box-shadow:var(--shadow)}
+.tn-logo{display:flex;align-items:center;gap:8px;padding-right:20px;border-right:1px solid var(--border2);margin-right:6px;flex-shrink:0}
+.tn-logo-ic{width:30px;height:30px;background:var(--accent);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tn-logo-name{font-size:14px;font-weight:800;color:var(--text);letter-spacing:-.3px}
+.tn-nav{display:flex;align-items:center;gap:1px;flex:1;overflow-x:auto;padding:0 4px}
+.tn-nav::-webkit-scrollbar{display:none}
+.tn-link{padding:7px 11px;border-radius:7px;font-size:12px;font-weight:600;color:var(--text2);cursor:pointer;white-space:nowrap;transition:all .1s;border:none;background:none;position:relative}
+.tn-link:hover{color:var(--text);background:var(--surface2)}
+.tn-link.active{color:var(--accent);background:var(--accent-lt)}
+.tn-badge{position:absolute;top:3px;right:4px;background:var(--red);color:#fff;font-size:9px;font-weight:700;min-width:15px;height:15px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 3px}
+.tn-right{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:auto;padding-left:12px}
+.tn-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.tn-uinfo{font-size:11px;text-align:right;cursor:default}
+.tn-logout{padding:5px 10px;border-radius:7px;font-size:12px;font-weight:600;color:var(--text3);border:1px solid var(--border);background:var(--surface);transition:all .1s;cursor:pointer}
+.tn-logout:hover{background:var(--red-lt);color:var(--red);border-color:var(--red)}
 
-/* ============================================================
-   MAIN
-   ============================================================ */
-#main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
-.ph{height:56px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 22px;gap:10px;flex-shrink:0}
-.ph-title{font-size:15px;font-weight:700;color:var(--text);flex:1}
-.pc{flex:1;overflow-y:auto;overflow-x:hidden;padding:22px}
-.page{display:none;flex-direction:column;height:100%}
-.page.active{display:flex}
+/* ===== MAIN CONTENT ===== */
+#app-body{display:none;padding-top:56px;min-height:100vh}
+.page{display:none}
+.page.active{display:block}
+.pc{padding:22px;max-width:1400px;margin:0 auto}
+.ph{background:var(--surface);border-bottom:1px solid var(--border);padding:0 22px;display:flex;align-items:center;gap:12px;height:50px;position:sticky;top:56px;z-index:100}
+.ph-title{font-size:14px;font-weight:700;color:var(--text);flex:1}
 
-/* ============================================================
-   BUTTONS
-   ============================================================ */
+/* ===== BUTTONS ===== */
 .btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:var(--rsm);font-size:13px;font-weight:600;transition:all .1s;white-space:nowrap;cursor:pointer}
-.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent-dk)}
-.btn-secondary{background:var(--surface);border:1px solid var(--border);color:var(--text2)}.btn-secondary:hover{background:var(--surface2);color:var(--text)}
-.btn-ghost{color:var(--text2)}.btn-ghost:hover{background:var(--surface2);color:var(--text)}
+.btn-primary{background:var(--accent);color:#fff;border:none}.btn-primary:hover{background:var(--accent-dk)}
+.btn-secondary{background:var(--surface);border:1.5px solid var(--border);color:var(--text2)}.btn-secondary:hover{background:var(--surface2);color:var(--text)}
+.btn-ghost{background:none;border:none;color:var(--text2)}.btn-ghost:hover{background:var(--surface2);color:var(--text)}
 .btn-sm{padding:5px 10px;font-size:12px}
-.btn-danger{background:var(--red-lt);color:var(--red)}.btn-danger:hover{background:var(--red);color:#fff}
-.btn-green{background:var(--green-lt);color:var(--green)}.btn-green:hover{background:var(--green);color:#fff}
+.btn-danger{background:var(--red-lt);color:var(--red);border:none}.btn-danger:hover{background:var(--red);color:#fff}
 
-/* ============================================================
-   CARDS
-   ============================================================ */
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);box-shadow:var(--shadow)}
+/* ===== CARD ===== */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow)}
 .ch{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 0;margin-bottom:12px}
 .ct{font-size:13px;font-weight:700;color:var(--text)}
-.cs{font-size:11px;color:var(--text3);margin-top:1px}
 
-/* ============================================================
-   KPI CARDS
-   ============================================================ */
+/* ===== KPIs ===== */
 .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
-.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);padding:18px 20px;position:relative;overflow:hidden}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;position:relative;box-shadow:var(--shadow)}
 .kpi-label{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
 .kpi-val{font-size:26px;font-weight:800;color:var(--text);letter-spacing:-.5px;line-height:1;margin-bottom:4px}
 .kpi-sub{font-size:11px;color:var(--text3)}
-.kpi-ic{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px}
-.k-blue{border-left:3px solid var(--accent)}.k-blue .kpi-ic{background:var(--accent-lt)}
-.k-green{border-left:3px solid var(--green)}.k-green .kpi-ic{background:var(--green-lt)}
-.k-orange{border-left:3px solid var(--orange)}.k-orange .kpi-ic{background:var(--orange-lt)}
-.k-red{border-left:3px solid var(--red)}.k-red .kpi-ic{background:var(--red-lt)}
-.k-purple{border-left:3px solid var(--purple)}.k-purple .kpi-ic{background:var(--purple-lt)}
+.kpi-ic{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.k-blue{border-top:3px solid var(--accent)}.k-blue .kpi-ic{background:var(--accent-lt)}
+.k-green{border-top:3px solid var(--green)}.k-green .kpi-ic{background:var(--green-lt)}
+.k-orange{border-top:3px solid var(--orange)}.k-orange .kpi-ic{background:var(--orange-lt)}
+.k-red{border-top:3px solid var(--red)}.k-red .kpi-ic{background:var(--red-lt)}
 
-/* ============================================================
-   GRIDS
-   ============================================================ */
+/* ===== ACCENT CARDS (Operand style) ===== */
+.acc-cards{display:grid;grid-template-columns:1fr repeat(3,1fr);gap:14px;margin-bottom:20px}
+.acc-card{border-radius:var(--r);padding:18px 20px;position:relative;overflow:hidden;cursor:pointer}
+.acc-card-title{font-size:13px;font-weight:700;opacity:.85;margin-bottom:6px}
+.acc-card-val{font-size:28px;font-weight:900;line-height:1}
+.acc-card-sub{font-size:11px;opacity:.75;margin-top:5px}
+.ac-user{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.ac-green{background:linear-gradient(135deg,#059669,#10B981);color:#fff}
+.ac-blue{background:linear-gradient(135deg,#1D4ED8,#2563EB);color:#fff}
+.ac-orange{background:linear-gradient(135deg,#EA580C,#F97316);color:#fff}
+
+/* ===== GRIDS ===== */
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .gauto{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 
-/* ============================================================
-   TABLE
-   ============================================================ */
+/* ===== TABLE ===== */
 .dt{width:100%;border-collapse:collapse}
 .dt th{padding:9px 14px;text-align:left;font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;background:var(--surface2);border-bottom:1px solid var(--border)}
 .dt td{padding:10px 14px;border-bottom:1px solid var(--border2);font-size:13px;color:var(--text)}
@@ -132,10 +128,8 @@ ul{list-style:none}
 .dt tbody tr:hover td{background:var(--surface2)}
 .dt tbody tr{cursor:pointer}
 
-/* ============================================================
-   BADGES
-   ============================================================ */
-.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+/* ===== BADGES ===== */
+.badge{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
 .b-blue{background:var(--accent-lt);color:var(--accent)}
 .b-green{background:var(--green-lt);color:var(--green)}
 .b-orange{background:var(--orange-lt);color:var(--orange)}
@@ -144,412 +138,282 @@ ul{list-style:none}
 .b-gray{background:#F3F4F6;color:var(--text2)}
 .b-yellow{background:var(--yellow-lt);color:var(--yellow)}
 
-/* ============================================================
-   FORM
-   ============================================================ */
+/* ===== FORM ===== */
 .fg{margin-bottom:14px}
 .fl{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px}
-.fi{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--rsm);font-size:13px;color:var(--text);background:var(--surface);transition:border-color .1s}
-.fi:focus{border-color:var(--accent)}
+.fi{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--rsm);font-size:13px;color:var(--text);background:var(--surface);transition:border-color .15s;display:block}
+.fi:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.08)}
 .fi::placeholder{color:var(--text3)}
 textarea.fi{resize:vertical;min-height:76px}
+.gcols2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.gcols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
 
-/* ============================================================
-   SEARCH
-   ============================================================ */
+/* ===== SEARCH ===== */
 .srch{display:flex;align-items:center;gap:7px;padding:7px 11px;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--rsm)}
 .srch input{border:none;background:none;flex:1;font-size:13px;color:var(--text);min-width:0}
 .srch input::placeholder{color:var(--text3)}
+.srch input:focus{outline:none}
 
-/* ============================================================
-   KANBAN
-   ============================================================ */
-.kb-board{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;min-height:0;flex:1}
-.kb-col{min-width:255px;width:255px;background:var(--surface2);border-radius:var(--rlg);border:1px solid var(--border);display:flex;flex-direction:column;max-height:100%}
+/* ===== KANBAN ===== */
+.kb-board{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px}
+.kb-col{min-width:260px;width:260px;background:var(--surface2);border-radius:var(--r);border:1px solid var(--border);display:flex;flex-direction:column}
 .kb-col-h{display:flex;align-items:center;gap:7px;padding:11px 13px 9px;border-bottom:1px solid var(--border)}
 .kb-col-title{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;flex:1}
 .kb-count{font-size:10px;font-weight:700;color:#fff;min-width:19px;height:19px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 5px}
-.kb-cards{flex:1;overflow-y:auto;padding:9px;display:flex;flex-direction:column;gap:7px;min-height:80px}
-.kb-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:11px;cursor:pointer;transition:all .12s;box-shadow:var(--shadow)}
+.kb-cards{padding:9px;display:flex;flex-direction:column;gap:7px;min-height:80px}
+.kb-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rsm);padding:11px;cursor:pointer;transition:box-shadow .12s,transform .12s;box-shadow:var(--shadow)}
 .kb-card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
 .kb-card.dragging{opacity:.4}
 .kb-col.drag-over{background:var(--accent-lt);border-color:var(--accent)}
 .kb-card-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:7px;line-height:1.4}
 .kb-meta{display:flex;align-items:center;justify-content:space-between;gap:5px}
-.kb-add{margin:0 9px 9px;padding:7px;border-radius:8px;background:none;border:1.5px dashed var(--border);color:var(--text3);font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px;transition:all .1s;width:calc(100% - 18px);cursor:pointer}
+.kb-add{margin:0 9px 9px;padding:7px;border-radius:8px;background:none;border:1.5px dashed var(--border);color:var(--text3);font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .1s;cursor:pointer}
 .kb-add:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-lt)}
 
-/* ============================================================
-   MODAL
-   ============================================================ */
-.moverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.28);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center}
-.moverlay.open{display:flex}
-.mbox{background:var(--surface);border-radius:var(--rlg);box-shadow:0 20px 60px rgba(0,0,0,.18);width:100%;max-width:500px;max-height:88vh;display:flex;flex-direction:column;margin:20px}
-.mbox.mlg{max-width:700px}
-.mh{display:flex;align-items:center;justify-content:space-between;padding:17px 22px 14px;border-bottom:1px solid var(--border)}
-.mh-title{font-size:15px;font-weight:700}
-.mclose{width:30px;height:30px;border-radius:8px;color:var(--text3);font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .1s}
-.mclose:hover{background:var(--red-lt);color:var(--red)}
-.mbody{padding:20px 22px;overflow-y:auto;flex:1}
-.mfooter{padding:13px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+/* ===== VIEW TOGGLE ===== */
+.vt{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:2px;gap:2px}
+.vb{padding:5px 10px;border-radius:6px;font-size:12px;font-weight:500;color:var(--text2);transition:all .1s;cursor:pointer;border:none;background:none}
+.vb.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
 
-/* ============================================================
-   AVATAR
-   ============================================================ */
-.av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
-.av-sm{width:22px;height:22px;font-size:9px}
-.av-md{width:36px;height:36px;font-size:13px}
-.av-lg{width:46px;height:46px;font-size:17px}
-
-/* ============================================================
-   PROGRESS
-   ============================================================ */
+/* ===== PROGRESS ===== */
 .prog{height:5px;background:var(--border);border-radius:3px;overflow:hidden}
 .prog-bar{height:100%;border-radius:3px;background:var(--accent);transition:width .3s}
 
-/* ============================================================
-   TABS
-   ============================================================ */
-.tab-bar{display:flex;gap:1px;border-bottom:1px solid var(--border);background:var(--surface)}
-.tab-item{padding:9px 14px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .1s}
-.tab-item:hover{color:var(--text)}
-.tab-item.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
-
-/* ============================================================
-   VIEW TOGGLE
-   ============================================================ */
-.vt{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:2px;gap:2px}
-.vb{padding:5px 10px;border-radius:6px;font-size:12px;font-weight:500;color:var(--text2);transition:all .1s}
-.vb.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
-
-/* ============================================================
-   STAT ROW
-   ============================================================ */
+/* ===== ROW SEPARATOR ===== */
 .sr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border2)}
 .sr:last-child{border-bottom:none}
 
-/* ============================================================
-   CALENDAR
-   ============================================================ */
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden}
-.cal-dh{background:var(--surface2);padding:8px;text-align:center;font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase}
-.cal-day{background:var(--surface);min-height:88px;padding:5px}
-.cal-day.other{background:var(--surface2)}
-.cal-day.today{background:var(--accent-lt)}
-.cal-dn{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:3px}
-.cal-day.today .cal-dn{background:var(--accent);color:#fff;width:21px;height:21px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px}
-.cal-ev{font-size:10px;font-weight:500;padding:2px 5px;border-radius:3px;margin-bottom:2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
+/* ===== EVENT LINE ===== */
+.ev-line{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border2)}
+.ev-line:last-child{border-bottom:none}
+.ev-stripe{width:3px;height:36px;border-radius:2px;flex-shrink:0}
 
-/* ============================================================
-   LOGIN
-   ============================================================ */
-#login-screen{display:none;position:fixed;inset:0;z-index:99999;background:var(--bg);flex-direction:column;align-items:center;justify-content:center}
-.li-box{width:100%;max-width:360px;padding:0 20px}
-.li-logo{text-align:center;margin-bottom:26px}
-.li-logo-ic{width:54px;height:54px;background:var(--accent);border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 11px}
-.li-logo-name{font-size:23px;font-weight:800;color:var(--text);letter-spacing:-.5px}
-.li-logo-sub{font-size:11px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
-.li-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);padding:26px 22px;box-shadow:0 8px 32px rgba(0,0,0,.08)}
-.li-err{color:var(--red);font-size:12px;text-align:center;margin-top:9px;min-height:16px}
+/* ===== AVATAR ===== */
+.av{display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:700;flex-shrink:0}
+.av-sm{width:24px;height:24px;font-size:10px}
+.av-md{width:36px;height:36px;font-size:13px}
+.av-lg{width:46px;height:46px;font-size:17px}
 
-/* ============================================================
-   EMPTY STATE
-   ============================================================ */
+/* ===== CIRCLE NUM (Operand style) ===== */
+.cnum{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+
+/* ===== MODAL ===== */
+.moverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.moverlay.open{display:flex}
+.mbox{background:var(--surface);border-radius:var(--r);box-shadow:0 20px 60px rgba(0,0,0,.18);width:100%;max-width:500px;max-height:88vh;display:flex;flex-direction:column}
+.mbox.mlg{max-width:680px}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:17px 22px 14px;border-bottom:1px solid var(--border);flex-shrink:0}
+.mh-title{font-size:15px;font-weight:700}
+.mclose{width:30px;height:30px;border-radius:8px;color:var(--text3);font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .1s;cursor:pointer;background:none;border:none}
+.mclose:hover{background:var(--red-lt);color:var(--red)}
+.mbody{padding:20px 22px;overflow-y:auto;flex:1}
+.mfooter{padding:13px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;flex-shrink:0}
+
+/* ===== QADD ===== */
+.qadd{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;background:var(--accent);color:#fff;border-radius:var(--rsm);font-size:13px;font-weight:600;transition:background .1s;cursor:pointer;border:none;white-space:nowrap}
+.qadd:hover{background:var(--accent-dk)}
+
+/* ===== EMPTY ===== */
 .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 24px;text-align:center;color:var(--text3)}
 .empty .ico{font-size:34px;margin-bottom:11px}
 .empty h3{font-size:14px;color:var(--text2);margin-bottom:5px}
-.empty p{font-size:12px}
 
-/* ============================================================
-   MISC
-   ============================================================ */
-::-webkit-scrollbar{width:5px;height:5px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
-::-webkit-scrollbar-thumb:hover{background:var(--text3)}
-.mb16{margin-bottom:16px}.mb20{margin-bottom:20px}
+/* ===== CALENDAR ===== */
+.cal-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.cal-dh{background:var(--surface2);padding:8px 6px;text-align:center;font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;border-bottom:1px solid var(--border)}
+.cal-day{min-height:88px;padding:5px 6px;border-right:1px solid var(--border2);border-bottom:1px solid var(--border2)}
+.cal-day:nth-child(7n){border-right:none}
+.cal-day.other{background:var(--surface2)}
+.cal-day.today{background:var(--accent-lt)}
+.cal-dn{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:3px;width:22px;height:22px;display:flex;align-items:center;justify-content:center}
+.cal-day.today .cal-dn{background:var(--accent);color:#fff;border-radius:50%;font-size:11px}
+.cal-ev{font-size:10px;font-weight:500;padding:2px 5px;border-radius:4px;margin-bottom:2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
 
-/* ============================================================
-   QUICK-ADD BUTTON
-   ============================================================ */
-.qadd{display:flex;align-items:center;gap:6px;padding:7px 13px;background:var(--accent);color:#fff;border-radius:8px;font-size:13px;font-weight:600;transition:background .1s;cursor:pointer}
-.qadd:hover{background:var(--accent-dk)}
+/* ===== INFO BOX ===== */
+.ib{background:var(--surface2);border-radius:9px;padding:11px}
+.ib-label{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.ib-val{font-size:13px;font-weight:600;color:var(--text)}
 
-/* ============================================================
-   ACENTO LATERAL EVENTO
-   ============================================================ */
-.ev-line{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border2)}
-.ev-line:last-child{border-bottom:none}
-.ev-stripe{width:3px;height:38px;border-radius:2px;flex-shrink:0}
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-@media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
-@media(max-width:768px){:root{--sw:0px}#sidebar{position:fixed;left:-240px;top:0;bottom:0;width:240px;z-index:100;transition:left .2s}#sidebar.open{left:0}.pc{padding:14px}}
+@media(max-width:900px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.acc-cards{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
+@media(max-width:600px){.tn-link{font-size:11px;padding:6px 8px}}
 </style>
 </head>
 <body>
 
-<!-- ===== LOGIN ===== -->
+<!-- LOGIN -->
 <div id="login-screen">
   <div class="li-box">
     <div class="li-logo">
-      <div class="li-logo-ic">
-        <svg width="26" height="28" viewBox="0 0 26 28" fill="none">
-          <path d="M2 6L16 2L22 10H8L2 6Z" fill="white"/>
-          <path d="M8 13H16L13 24L8 13Z" fill="rgba(255,255,255,0.72)"/>
-        </svg>
-      </div>
-      <div class="li-logo-name">Coeso</div>
-      <div class="li-logo-sub">Comunicação</div>
+      <div class="li-ic"><svg width="24" height="26" viewBox="0 0 24 26" fill="none"><path d="M2 5.5L14 2L20 9.5H8L2 5.5Z" fill="white"/><path d="M8 12H14L11.5 22L8 12Z" fill="rgba(255,255,255,0.72)"/></svg></div>
+      <div class="li-name">Coeso</div>
+      <div class="li-sub">Comunicação</div>
     </div>
     <div class="li-card">
-      <div style="font-size:13px;color:var(--text2);margin-bottom:16px;text-align:center">Acesse sua conta</div>
-      <div class="fg">
-        <label class="fl">Usuário</label>
-        <input id="li-user" class="fi" placeholder="seu usuário" autocomplete="username"
-          onkeydown="if(event.key==='Enter')document.getElementById('li-pw').focus()">
-      </div>
-      <div class="fg" style="margin-bottom:18px">
-        <label class="fl">Senha</label>
-        <input id="li-pw" class="fi" type="password" placeholder="••••••••" autocomplete="current-password"
-          onkeydown="if(event.key==='Enter')doLogin()">
-      </div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:18px;text-align:center">Acesse sua conta</div>
+      <div class="fg"><label class="fl">Usuário</label><input id="li-user" class="fi" placeholder="seu usuário" autocomplete="username" onkeydown="if(event.key==='Enter')document.getElementById('li-pw').focus()"></div>
+      <div class="fg" style="margin-bottom:20px"><label class="fl">Senha</label><input id="li-pw" class="fi" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
       <button class="btn btn-primary" onclick="doLogin()" style="width:100%;justify-content:center;padding:11px;font-size:14px">Entrar →</button>
       <div id="li-err" class="li-err"></div>
     </div>
   </div>
 </div>
 
-<!-- ===== APP ===== -->
-<div id="app" style="display:none">
+<!-- TOP NAV -->
+<nav id="topnav">
+  <div class="tn-logo">
+    <div class="tn-logo-ic"><svg width="16" height="18" viewBox="0 0 16 18" fill="none"><path d="M1 3.5L10 1L14 6.5H5L1 3.5Z" fill="white"/><path d="M5 8.5H10L8 15L5 8.5Z" fill="rgba(255,255,255,0.72)"/></svg></div>
+    <div class="tn-logo-name">Coeso</div>
+  </div>
+  <div class="tn-nav">
+    <button class="tn-link" onclick="goTo('dashboard')" id="nav-dashboard">Dashboard</button>
+    <button class="tn-link" onclick="goTo('clientes')" id="nav-clientes">Clientes</button>
+    <button class="tn-link" onclick="goTo('projetos')" id="nav-projetos">Projetos</button>
+    <button class="tn-link" onclick="goTo('tarefas')" id="nav-tarefas">Tarefas<span class="tn-badge" id="badge-tar" style="display:none">0</span></button>
+    <button class="tn-link" onclick="goTo('calendario')" id="nav-calendario">Calendário</button>
+    <button class="tn-link" onclick="goTo('equipe')" id="nav-equipe">Equipe</button>
+    <button class="tn-link admin-only" onclick="goTo('financeiro')" id="nav-financeiro">Financeiro</button>
+    <button class="tn-link" onclick="goTo('relatorios')" id="nav-relatorios">Relatórios</button>
+  </div>
+  <div class="tn-right">
+    <div id="tn-uinfo" class="tn-uinfo"><div id="tn-name" style="font-weight:700;color:var(--text)">—</div><div id="tn-role" style="color:var(--text3)">—</div></div>
+    <div id="tn-av" class="tn-av" style="background:var(--accent)">E</div>
+    <button class="tn-logout" onclick="doLogout()">Sair</button>
+  </div>
+</nav>
 
-  <!-- SIDEBAR -->
-  <aside id="sidebar">
-    <div class="sb-logo">
-      <div class="sb-logo-ic">
-        <svg width="18" height="20" viewBox="0 0 18 20" fill="none">
-          <path d="M1 4.5L11 2L15 7.5H5L1 4.5Z" fill="white"/>
-          <path d="M5 9.5H11L9 17L5 9.5Z" fill="rgba(255,255,255,0.72)"/>
-        </svg>
-      </div>
-      <div>
-        <div class="sb-logo-name">Coeso</div>
-        <div class="sb-logo-sub">Comunicação</div>
-      </div>
+<!-- APP BODY -->
+<div id="app-body">
+
+  <!-- DASHBOARD -->
+  <div id="page-dashboard" class="page">
+    <div class="ph">
+      <div class="ph-title">Dashboard</div>
+      <div class="srch" style="min-width:200px"><span style="color:var(--text3);font-size:13px">🔍</span><input type="text" placeholder="Buscar..."></div>
+      <button class="qadd" onclick="openM('tarefa')">+ Nova Tarefa</button>
     </div>
+    <div class="pc" id="dash-c"></div>
+  </div>
 
-    <div class="sb-nav">
-      <div class="sb-label">Visão Geral</div>
-      <div class="nav-item" onclick="goTo('dashboard')" id="nav-dashboard">
-        <span class="nav-ic">📊</span>Dashboard
-      </div>
-
-      <div class="sb-label">Gestão</div>
-      <div class="nav-item" onclick="goTo('clientes')" id="nav-clientes">
-        <span class="nav-ic">🏢</span>Clientes
-      </div>
-      <div class="nav-item" onclick="goTo('projetos')" id="nav-projetos">
-        <span class="nav-ic">📁</span>Projetos
-      </div>
-      <div class="nav-item" onclick="goTo('tarefas')" id="nav-tarefas">
-        <span class="nav-ic">✅</span>Tarefas
-        <span class="nav-badge" id="badge-tar" style="display:none">0</span>
-      </div>
-
-      <div class="sb-label">Operação</div>
-      <div class="nav-item" onclick="goTo('calendario')" id="nav-calendario">
-        <span class="nav-ic">📅</span>Calendário
-      </div>
-      <div class="nav-item" onclick="goTo('equipe')" id="nav-equipe">
-        <span class="nav-ic">👥</span>Equipe
-      </div>
-      <div class="nav-item admin-only" onclick="goTo('financeiro')" id="nav-financeiro">
-        <span class="nav-ic">💰</span>Financeiro
-      </div>
-      <div class="nav-item" onclick="goTo('relatorios')" id="nav-relatorios">
-        <span class="nav-ic">📈</span>Relatórios
-      </div>
+  <!-- CLIENTES -->
+  <div id="page-clientes" class="page">
+    <div class="ph">
+      <div class="ph-title">Clientes</div>
+      <div class="srch"><span style="color:var(--text3);font-size:13px">🔍</span><input type="text" placeholder="Buscar cliente..." oninput="filterCli(this.value)"></div>
+      <button class="qadd" onclick="openM('cliente')">+ Novo Cliente</button>
     </div>
+    <div class="pc" id="cli-c"></div>
+  </div>
 
-    <div class="sb-footer">
-      <div id="sb-av" class="sb-avatar av">E</div>
-      <div style="flex:1;min-width:0">
-        <div id="sb-name" class="sb-uname">Eduardo</div>
-        <div id="sb-role" class="sb-urole">admin</div>
-      </div>
-      <button class="sb-logout" onclick="doLogout()" title="Sair">🚪</button>
+  <!-- PROJETOS -->
+  <div id="page-projetos" class="page">
+    <div class="ph">
+      <div class="ph-title">Projetos</div>
+      <div class="vt"><button class="vb active" id="pv-list" onclick="setPV('list')">☰ Lista</button><button class="vb" id="pv-kanban" onclick="setPV('kanban')">⊞ Kanban</button></div>
+      <button class="qadd" onclick="openM('projeto')">+ Novo Projeto</button>
     </div>
-  </aside>
+    <div id="proj-c"></div>
+  </div>
 
-  <!-- MAIN -->
-  <main id="main">
-
-    <!-- DASHBOARD -->
-    <div id="page-dashboard" class="page">
-      <div class="ph">
-        <div class="ph-title">Dashboard</div>
-        <div style="display:flex;align-items:center;gap:8px">
-          <div class="srch" style="min-width:200px">
-            <span style="color:var(--text3)">🔍</span>
-            <input type="text" placeholder="Buscar..." id="g-search" oninput="gSearch(this.value)">
-          </div>
-          <button class="qadd" onclick="openM('tarefa')">+ Nova Tarefa</button>
-        </div>
-      </div>
-      <div class="pc" id="dash-c"></div>
+  <!-- TAREFAS -->
+  <div id="page-tarefas" class="page">
+    <div class="ph">
+      <div class="ph-title">Tarefas</div>
+      <select class="fi" style="width:auto;padding:6px 10px;font-size:12px;height:34px" id="ft-status" onchange="renderTar()"><option value="">Todo status</option><option>A FAZER</option><option>FAZENDO</option><option>FEITO</option><option>REFAZER</option></select>
+      <select class="fi" style="width:auto;padding:6px 10px;font-size:12px;height:34px" id="ft-prio" onchange="renderTar()"><option value="">Toda prioridade</option><option>Alta</option><option>Média</option><option>Baixa</option></select>
+      <div class="vt"><button class="vb active" id="tv-list" onclick="setTV('list')">☰ Lista</button><button class="vb" id="tv-kanban" onclick="setTV('kanban')">⊞ Kanban</button></div>
+      <button class="qadd" onclick="openM('tarefa')">+ Nova Tarefa</button>
     </div>
+    <div id="tar-c"></div>
+  </div>
 
-    <!-- CLIENTES -->
-    <div id="page-clientes" class="page">
-      <div class="ph">
-        <div class="ph-title">Clientes</div>
-        <div style="display:flex;align-items:center;gap:8px">
-          <div class="srch"><span style="color:var(--text3)">🔍</span><input type="text" placeholder="Buscar..." oninput="filterCli(this.value)"></div>
-          <button class="qadd" onclick="openM('cliente')">+ Novo Cliente</button>
-        </div>
-      </div>
-      <div class="pc" id="cli-c"></div>
+  <!-- CALENDÁRIO -->
+  <div id="page-calendario" class="page">
+    <div class="ph">
+      <div class="ph-title">Calendário</div>
+      <button class="btn btn-secondary btn-sm" onclick="calNav(-1)">‹</button>
+      <span id="cal-title" style="font-size:14px;font-weight:600;min-width:140px;text-align:center"></span>
+      <button class="btn btn-secondary btn-sm" onclick="calNav(1)">›</button>
+      <button class="qadd" onclick="openM('evento')">+ Evento</button>
     </div>
+    <div class="pc" id="cal-c"></div>
+  </div>
 
-    <!-- PROJETOS -->
-    <div id="page-projetos" class="page">
-      <div class="ph">
-        <div class="ph-title">Projetos</div>
-        <div style="display:flex;align-items:center;gap:8px">
-          <div class="vt">
-            <button class="vb active" id="pv-list" onclick="setPV('list')">☰ Lista</button>
-            <button class="vb" id="pv-kanban" onclick="setPV('kanban')">⊞ Kanban</button>
-          </div>
-          <button class="qadd" onclick="openM('projeto')">+ Novo Projeto</button>
-        </div>
-      </div>
-      <div id="proj-c" style="flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden"></div>
+  <!-- EQUIPE -->
+  <div id="page-equipe" class="page">
+    <div class="ph">
+      <div class="ph-title">Equipe</div>
+      <button class="qadd admin-only" onclick="openM('colab')">+ Colaborador</button>
     </div>
+    <div class="pc" id="eq-c"></div>
+  </div>
 
-    <!-- TAREFAS -->
-    <div id="page-tarefas" class="page">
-      <div class="ph">
-        <div class="ph-title">Tarefas</div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <select class="fi" style="width:auto;padding:6px 10px;font-size:12px" id="ft-status" onchange="renderTar()">
-            <option value="">Todos status</option>
-            <option>A FAZER</option><option>FAZENDO</option><option>FEITO</option><option>REFAZER</option>
-          </select>
-          <select class="fi" style="width:auto;padding:6px 10px;font-size:12px" id="ft-prio" onchange="renderTar()">
-            <option value="">Toda prioridade</option>
-            <option>Alta</option><option>Média</option><option>Baixa</option>
-          </select>
-          <div class="vt">
-            <button class="vb active" id="tv-list" onclick="setTV('list')">☰ Lista</button>
-            <button class="vb" id="tv-kanban" onclick="setTV('kanban')">⊞ Kanban</button>
-          </div>
-          <button class="qadd" onclick="openM('tarefa')">+ Nova Tarefa</button>
-        </div>
-      </div>
-      <div id="tar-c" style="flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden"></div>
+  <!-- FINANCEIRO -->
+  <div id="page-financeiro" class="page">
+    <div class="ph">
+      <div class="ph-title">Financeiro</div>
+      <button class="qadd" onclick="openM('lanc')">+ Lançamento</button>
     </div>
+    <div class="pc" id="fin-c"></div>
+  </div>
 
-    <!-- CALENDÁRIO -->
-    <div id="page-calendario" class="page">
-      <div class="ph">
-        <div class="ph-title">Calendário</div>
-        <div style="display:flex;align-items:center;gap:8px">
-          <button class="btn btn-secondary btn-sm" onclick="calNav(-1)">‹</button>
-          <span id="cal-title" style="font-size:14px;font-weight:600;min-width:140px;text-align:center"></span>
-          <button class="btn btn-secondary btn-sm" onclick="calNav(1)">›</button>
-          <button class="qadd" onclick="openM('evento')">+ Evento</button>
-        </div>
-      </div>
-      <div class="pc" id="cal-c"></div>
+  <!-- RELATÓRIOS -->
+  <div id="page-relatorios" class="page">
+    <div class="ph">
+      <div class="ph-title">Relatórios</div>
     </div>
+    <div class="pc" id="rel-c"></div>
+  </div>
 
-    <!-- EQUIPE -->
-    <div id="page-equipe" class="page">
-      <div class="ph">
-        <div class="ph-title">Equipe</div>
-        <button class="qadd admin-only" onclick="openM('colab')">+ Colaborador</button>
-      </div>
-      <div class="pc" id="eq-c"></div>
-    </div>
-
-    <!-- FINANCEIRO -->
-    <div id="page-financeiro" class="page">
-      <div class="ph">
-        <div class="ph-title">Financeiro</div>
-        <button class="qadd" onclick="openM('lanc')">+ Lançamento</button>
-      </div>
-      <div class="pc" id="fin-c"></div>
-    </div>
-
-    <!-- RELATÓRIOS -->
-    <div id="page-relatorios" class="page">
-      <div class="ph">
-        <div class="ph-title">Relatórios</div>
-        <select class="fi" style="width:auto;padding:6px 10px;font-size:12px" id="rel-per" onchange="renderRel()">
-          <option value="30">Últimos 30 dias</option>
-          <option value="60">Últimos 60 dias</option>
-          <option value="90" selected>Últimos 90 dias</option>
-        </select>
-      </div>
-      <div class="pc" id="rel-c"></div>
-    </div>
-
-  </main>
 </div>
 
 <!-- MODAL -->
 <div class="moverlay" id="moverlay" onclick="if(event.target===this)closeM()">
   <div class="mbox" id="mbox">
-    <div class="mh">
-      <div class="mh-title" id="m-title">Modal</div>
-      <button class="mclose" onclick="closeM()">✕</button>
-    </div>
+    <div class="mh"><div class="mh-title" id="m-title">Modal</div><button class="mclose" onclick="closeM()">✕</button></div>
     <div class="mbody" id="m-body"></div>
     <div class="mfooter" id="m-footer"></div>
   </div>
 </div>
 
 <!-- TOAST -->
-<div id="toast" style="position:fixed;bottom:22px;right:22px;z-index:9999;display:flex;flex-direction:column;gap:7px;pointer-events:none"></div>
+<div id="toast" style="position:fixed;bottom:22px;right:22px;z-index:9000;display:flex;flex-direction:column;gap:7px;pointer-events:none"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
 // ============================================================
-// USUARIOS & AUTH
+// AUTH
 // ============================================================
 const USERS = {
-  'eduardo': { senha:'coeso2026', modo:'admin',       nome:'Eduardo', cor:'#2563EB' },
-  'kaian':   { senha:'kaian123',  modo:'colaborador', nome:'Kaian',   cor:'#10B981' },
-  'keren':   { senha:'keren2026', modo:'estagiaria',  nome:'Keren',   cor:'#8B5CF6' },
-  'focus':   { senha:'focus2026', modo:'cliente',     nome:'Focus',   cor:'#F97316', cliente:'Focus' },
+  'eduardo':{ senha:'coeso2026', modo:'admin',       nome:'Eduardo Busson', cor:'#2563EB' },
+  'kaian':  { senha:'kaian123',  modo:'colaborador', nome:'Kaian Silva',   cor:'#10B981' },
+  'keren':  { senha:'keren2026', modo:'estagiaria',  nome:'Keren Santos',  cor:'#8B5CF6' },
+  'focus':  { senha:'focus2026', modo:'cliente',     nome:'Focus',         cor:'#F97316', cliente:'Focus' },
 };
-let SES = JSON.parse(sessionStorage.getItem('coeso3')||'null');
-const isAdm   = () => SES?.modo === 'admin';
-const isCli   = () => SES?.modo === 'cliente';
-const isTeam  = () => ['admin','colaborador','estagiaria'].includes(SES?.modo);
+let SES = JSON.parse(sessionStorage.getItem('coeso4')||'null');
+const isAdm = ()=> SES?.modo==='admin';
 
 function doLogin(){
   const u = document.getElementById('li-user').value.trim().toLowerCase();
   const p = document.getElementById('li-pw').value;
   const usr = USERS[u];
-  if (!usr || usr.senha !== p){ document.getElementById('li-err').textContent='Usuário ou senha incorretos.'; return; }
+  if(!usr||usr.senha!==p){ document.getElementById('li-err').textContent='Usuário ou senha incorretos.'; return; }
   SES = { user:u, ...usr };
-  sessionStorage.setItem('coeso3', JSON.stringify(SES));
+  sessionStorage.setItem('coeso4', JSON.stringify(SES));
   document.getElementById('li-err').textContent='';
   bootApp();
 }
 function doLogout(){
-  sessionStorage.removeItem('coeso3'); SES=null;
-  document.getElementById('app').style.display='none';
+  sessionStorage.removeItem('coeso4'); SES=null;
+  document.getElementById('app-body').style.display='none';
+  document.getElementById('topnav').style.display='none';
   document.getElementById('login-screen').style.display='flex';
   document.getElementById('li-user').value='';
   document.getElementById('li-pw').value='';
 }
 
 // ============================================================
-// DB (localStorage)
+// DB
 // ============================================================
 const DB = {
   get(k){ try{ return JSON.parse(localStorage.getItem('coeso_'+k)||'null'); }catch{ return null; } },
@@ -561,11 +425,11 @@ const DB = {
 // DEMO DATA
 // ============================================================
 function loadDemo(){
-  if(DB.get('demo3')) return;
-  const now = new Date();
-  const fd = d => d.toISOString().split('T')[0];
-  const add = (d,n) => { const r=new Date(d); r.setDate(r.getDate()+n); return r; };
-  const sub = (d,n) => add(d,-n);
+  if(DB.get('demo4')) return;
+  const now=new Date();
+  const fds=d=>d.toISOString().split('T')[0];
+  const add=(d,n)=>{const r=new Date(d);r.setDate(r.getDate()+n);return r;};
+  const sub=(d,n)=>add(d,-n);
 
   DB.set('clientes',[
     {id:'c1',nome:'Focus Energia',empresa:'Focus Energia S/A',email:'mkt@focus.com.br',telefone:'(11) 9 9999-0001',segmento:'Energia',responsavel:'Eduardo Busson',status:'Ativo',mrr:8500,dataInicio:'2024-01-15',notas:'Cliente estratégico. Prioridade alta.',cor:'#2563EB'},
@@ -574,43 +438,37 @@ function loadDemo(){
     {id:'c4',nome:'Casa da Árvore',empresa:'Casa da Árvore Alimentos',email:'social@casaarvore.com',telefone:'(11) 9 6666-0004',segmento:'Alimentação',responsavel:'Keren Santos',status:'Ativo',mrr:3200,dataInicio:'2024-05-10',notas:'',cor:'#F97316'},
     {id:'c5',nome:'TechBR',empresa:'TechBR Soluções',email:'mkt@techbr.com.br',telefone:'',segmento:'Tecnologia',responsavel:'Kaian Silva',status:'Prospecto',mrr:0,dataInicio:'',notas:'Em negociação.',cor:'#F59E0B'},
   ]);
-
   DB.set('colaboradores',[
     {id:'col1',nome:'Eduardo Busson',cargo:'Diretor',departamento:'Gestão',email:'eduardo@coeso.com.br',cor:'#2563EB',horas:142},
     {id:'col2',nome:'Kaian Silva',cargo:'Social Media',departamento:'Conteúdo',email:'kaian@coeso.com.br',cor:'#10B981',horas:128},
     {id:'col3',nome:'Keren Santos',cargo:'Estagiária',departamento:'Conteúdo',email:'keren@coeso.com.br',cor:'#8B5CF6',horas:96},
     {id:'col4',nome:'Lucas Vídeo',cargo:'Videomaker',departamento:'Produção',email:'lucas@coeso.com.br',cor:'#F97316',horas:112},
   ]);
-
   DB.set('projetos',[
-    {id:'p1',nome:'Gestão de Redes — Focus Energia',clienteId:'c1',responsavel:'Kaian Silva',status:'Em andamento',progresso:72,dataInicio:fd(sub(now,60)),dataFim:fd(add(now,30)),orcamento:8500,descricao:'Gestão completa das redes sociais.'},
-    {id:'p2',nome:'Campanha Verão — OctaGym',clienteId:'c2',responsavel:'Eduardo Busson',status:'Em andamento',progresso:45,dataInicio:fd(sub(now,20)),dataFim:fd(add(now,10)),orcamento:3500,descricao:'Campanha digital de verão.'},
-    {id:'p3',nome:'Branding Meridiano',clienteId:'c3',responsavel:'Eduardo Busson',status:'Concluído',progresso:100,dataInicio:fd(sub(now,90)),dataFim:fd(sub(now,10)),orcamento:12000,descricao:'Projeto de identidade visual completo.'},
-    {id:'p4',nome:'Gestão de Redes — Meridiano',clienteId:'c3',responsavel:'Kaian Silva',status:'Em andamento',progresso:60,dataInicio:fd(sub(now,45)),dataFim:fd(add(now,45)),orcamento:5600,descricao:'Gestão mensal de redes.'},
-    {id:'p5',nome:'Reels Mensais — Casa da Árvore',clienteId:'c4',responsavel:'Lucas Vídeo',status:'Em andamento',progresso:30,dataInicio:fd(sub(now,10)),dataFim:fd(add(now,20)),orcamento:3200,descricao:'Produção de reels mensais.'},
+    {id:'p1',nome:'Gestão de Redes — Focus Energia',clienteId:'c1',responsavel:'Kaian Silva',status:'Em andamento',progresso:72,dataInicio:fds(sub(now,60)),dataFim:fds(add(now,30)),orcamento:8500,descricao:'Gestão completa das redes sociais.'},
+    {id:'p2',nome:'Campanha Verão — OctaGym',clienteId:'c2',responsavel:'Eduardo Busson',status:'Em andamento',progresso:45,dataInicio:fds(sub(now,20)),dataFim:fds(add(now,10)),orcamento:3500,descricao:'Campanha digital de verão.'},
+    {id:'p3',nome:'Branding Meridiano',clienteId:'c3',responsavel:'Eduardo Busson',status:'Concluído',progresso:100,dataInicio:fds(sub(now,90)),dataFim:fds(sub(now,10)),orcamento:12000,descricao:'Projeto de identidade visual completo.'},
+    {id:'p4',nome:'Gestão de Redes — Meridiano',clienteId:'c3',responsavel:'Kaian Silva',status:'Em andamento',progresso:60,dataInicio:fds(sub(now,45)),dataFim:fds(add(now,45)),orcamento:5600,descricao:'Gestão mensal de redes.'},
+    {id:'p5',nome:'Reels Mensais — Casa da Árvore',clienteId:'c4',responsavel:'Lucas Vídeo',status:'Em andamento',progresso:30,dataInicio:fds(sub(now,10)),dataFim:fds(add(now,20)),orcamento:3200,descricao:'Produção de reels mensais.'},
   ]);
-
   DB.set('tarefas',[
-    {id:'t1',titulo:'Calendário de conteúdo — Foco Energia',projetoId:'p1',clienteId:'c1',responsavel:'Kaian Silva',prioridade:'Alta',status:'FAZENDO',prazo:fd(add(now,2)),descricao:'Calendário de posts para dezembro.',checklist:[{t:'Pesquisar datas comemorativas',ok:true},{t:'Montar planilha de conteúdo',ok:false}],comentarios:[]},
-    {id:'t2',titulo:'Produzir 4 reels — OctaGym',projetoId:'p2',clienteId:'c2',responsavel:'Lucas Vídeo',prioridade:'Alta',status:'A FAZER',prazo:fd(add(now,5)),descricao:'Reels para campanha de verão.',checklist:[],comentarios:[]},
-    {id:'t3',titulo:'Revisar copy dos posts — Meridiano',projetoId:'p4',clienteId:'c3',responsavel:'Keren Santos',prioridade:'Média',status:'A FAZER',prazo:fd(add(now,3)),descricao:'',checklist:[],comentarios:[]},
-    {id:'t4',titulo:'Relatório mensal — Focus Energia',projetoId:'p1',clienteId:'c1',responsavel:'Eduardo Busson',prioridade:'Alta',status:'A FAZER',prazo:fd(sub(now,2)),descricao:'Relatório de desempenho do mês.',checklist:[],comentarios:[]},
-    {id:'t5',titulo:'Agendar posts da semana — OctaGym',projetoId:'p2',clienteId:'c2',responsavel:'Kaian Silva',prioridade:'Média',status:'FEITO',prazo:fd(sub(now,3)),descricao:'',checklist:[],comentarios:[]},
-    {id:'t6',titulo:'Fotografia produto — Casa da Árvore',projetoId:'p5',clienteId:'c4',responsavel:'Lucas Vídeo',prioridade:'Baixa',status:'A FAZER',prazo:fd(add(now,8)),descricao:'',checklist:[],comentarios:[]},
-    {id:'t7',titulo:'Story institucional — Meridiano',projetoId:'p4',clienteId:'c3',responsavel:'Keren Santos',prioridade:'Baixa',status:'FAZENDO',prazo:fd(add(now,1)),descricao:'',checklist:[],comentarios:[]},
-    {id:'t8',titulo:'Briefing campanha — Focus Energia',projetoId:'p1',clienteId:'c1',responsavel:'Eduardo Busson',prioridade:'Alta',status:'FEITO',prazo:fd(sub(now,5)),descricao:'',checklist:[],comentarios:[]},
-    {id:'t9',titulo:'Edição de vídeo — Casa da Árvore',projetoId:'p5',clienteId:'c4',responsavel:'Lucas Vídeo',prioridade:'Média',status:'REFAZER',prazo:fd(sub(now,1)),descricao:'',checklist:[],comentarios:[]},
+    {id:'t1',titulo:'Calendário de conteúdo — Focus Energia',projetoId:'p1',clienteId:'c1',responsavel:'Kaian Silva',prioridade:'Alta',status:'FAZENDO',prazo:fds(add(now,2)),descricao:'Calendário de posts para dezembro.',checklist:[{t:'Pesquisar datas comemorativas',ok:true},{t:'Montar planilha de conteúdo',ok:false}],comentarios:[]},
+    {id:'t2',titulo:'Produzir 4 reels — OctaGym',projetoId:'p2',clienteId:'c2',responsavel:'Lucas Vídeo',prioridade:'Alta',status:'A FAZER',prazo:fds(add(now,5)),descricao:'Reels para campanha de verão.',checklist:[],comentarios:[]},
+    {id:'t3',titulo:'Revisar copy dos posts — Meridiano',projetoId:'p4',clienteId:'c3',responsavel:'Keren Santos',prioridade:'Média',status:'A FAZER',prazo:fds(add(now,3)),descricao:'',checklist:[],comentarios:[]},
+    {id:'t4',titulo:'Relatório mensal — Focus Energia',projetoId:'p1',clienteId:'c1',responsavel:'Eduardo Busson',prioridade:'Alta',status:'A FAZER',prazo:fds(sub(now,2)),descricao:'Relatório de desempenho do mês.',checklist:[],comentarios:[]},
+    {id:'t5',titulo:'Agendar posts da semana — OctaGym',projetoId:'p2',clienteId:'c2',responsavel:'Kaian Silva',prioridade:'Média',status:'FEITO',prazo:fds(sub(now,3)),descricao:'',checklist:[],comentarios:[]},
+    {id:'t6',titulo:'Fotografia produto — Casa da Árvore',projetoId:'p5',clienteId:'c4',responsavel:'Lucas Vídeo',prioridade:'Baixa',status:'A FAZER',prazo:fds(add(now,8)),descricao:'',checklist:[],comentarios:[]},
+    {id:'t7',titulo:'Story institucional — Meridiano',projetoId:'p4',clienteId:'c3',responsavel:'Keren Santos',prioridade:'Baixa',status:'FAZENDO',prazo:fds(add(now,1)),descricao:'',checklist:[],comentarios:[]},
+    {id:'t8',titulo:'Briefing campanha — Focus Energia',projetoId:'p1',clienteId:'c1',responsavel:'Eduardo Busson',prioridade:'Alta',status:'FEITO',prazo:fds(sub(now,5)),descricao:'',checklist:[],comentarios:[]},
+    {id:'t9',titulo:'Edição de vídeo — Casa da Árvore',projetoId:'p5',clienteId:'c4',responsavel:'Lucas Vídeo',prioridade:'Média',status:'REFAZER',prazo:fds(sub(now,1)),descricao:'',checklist:[],comentarios:[]},
   ]);
-
   DB.set('eventos',[
-    {id:'e1',titulo:'Reunião Focus Energia',tipo:'Reunião',data:fd(add(now,1)),hora:'10:00',clienteId:'c1',responsavel:'Eduardo Busson',cor:'#2563EB'},
-    {id:'e2',titulo:'Gravação Reels OctaGym',tipo:'Gravação',data:fd(add(now,3)),hora:'14:00',clienteId:'c2',responsavel:'Lucas Vídeo',cor:'#10B981'},
-    {id:'e3',titulo:'Entrega relatório — Meridiano',tipo:'Entrega',data:fd(add(now,5)),hora:'18:00',clienteId:'c3',responsavel:'Eduardo Busson',cor:'#8B5CF6'},
-    {id:'e4',titulo:'Alinhamento Casa da Árvore',tipo:'Call',data:fd(now),hora:'09:00',clienteId:'c4',responsavel:'Kaian Silva',cor:'#F97316'},
-    {id:'e5',titulo:'Planning Dezembro',tipo:'Reunião',data:fd(add(now,7)),hora:'11:00',clienteId:'',responsavel:'Eduardo Busson',cor:'#F59E0B'},
+    {id:'e1',titulo:'Reunião Focus Energia',tipo:'Reunião',data:fds(add(now,1)),hora:'10:00',clienteId:'c1',responsavel:'Eduardo Busson',cor:'#2563EB'},
+    {id:'e2',titulo:'Gravação Reels OctaGym',tipo:'Gravação',data:fds(add(now,3)),hora:'14:00',clienteId:'c2',responsavel:'Lucas Vídeo',cor:'#10B981'},
+    {id:'e3',titulo:'Entrega relatório — Meridiano',tipo:'Entrega',data:fds(add(now,5)),hora:'18:00',clienteId:'c3',responsavel:'Eduardo Busson',cor:'#8B5CF6'},
+    {id:'e4',titulo:'Alinhamento Casa da Árvore',tipo:'Call',data:fds(now),hora:'09:00',clienteId:'c4',responsavel:'Kaian Silva',cor:'#F97316'},
+    {id:'e5',titulo:'Planning Dezembro',tipo:'Reunião',data:fds(add(now,7)),hora:'11:00',clienteId:'',responsavel:'Eduardo Busson',cor:'#F59E0B'},
   ]);
-
-  // Lançamentos financeiros (6 meses)
   const lancs=[];
   for(let i=5;i>=0;i--){
     const d=new Date(now.getFullYear(),now.getMonth()-i,1);
@@ -620,10 +478,10 @@ function loadDemo(){
       lancs.push({id:DB.uid(),clienteId:c.id,tipo:'Receita',categoria:'Mensalidade',valor:c.mrr,data:mes+'-05',descricao:`Fee mensal — ${c.nome}`});
     });
     lancs.push({id:DB.uid(),clienteId:'',tipo:'Despesa',categoria:'Pessoal',valor:8000,data:mes+'-05',descricao:'Folha de pagamento'});
-    lancs.push({id:DB.uid(),clienteId:'',tipo:'Despesa',categoria:'Operacional',valor:2800+Math.floor(Math.random()*600),data:mes+'-10',descricao:'Custos operacionais'});
+    lancs.push({id:DB.uid(),clienteId:'',tipo:'Despesa',categoria:'Operacional',valor:2800+Math.floor(Math.random()*500),data:mes+'-10',descricao:'Custos operacionais'});
   }
   DB.set('lancamentos',lancs);
-  DB.set('demo3',true);
+  DB.set('demo4',true);
 }
 
 // ============================================================
@@ -632,32 +490,31 @@ function loadDemo(){
 let curPage='dashboard', pView='list', tView='list', calDt=new Date();
 
 function goTo(page){
-  if(!isAdm() && page==='financeiro') page='dashboard';
+  if(!isAdm()&&page==='financeiro') page='dashboard';
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.tn-link').forEach(n=>n.classList.remove('active'));
   const pe=document.getElementById('page-'+page);
   const ne=document.getElementById('nav-'+page);
   if(pe) pe.classList.add('active');
   if(ne) ne.classList.add('active');
   curPage=page;
-  renderPage(page);
-}
-function renderPage(p){
-  ({dashboard:renderDash,clientes:renderCli,projetos:renderProj,tarefas:renderTar,calendario:renderCal,equipe:renderEq,financeiro:renderFin,relatorios:renderRel})[p]?.();
+  window.scrollTo(0,0);
+  ({dashboard:renderDash,clientes:renderCli,projetos:renderProj,tarefas:renderTar,calendario:renderCal,equipe:renderEq,financeiro:renderFin,relatorios:renderRel})[page]?.();
 }
 
 // ============================================================
-// APP BOOT
+// BOOT
 // ============================================================
 function bootApp(){
   loadDemo();
   document.getElementById('login-screen').style.display='none';
-  document.getElementById('app').style.display='flex';
-  document.getElementById('sb-name').textContent=SES.nome;
-  document.getElementById('sb-role').textContent=SES.modo;
-  const sbAv=document.getElementById('sb-av');
-  sbAv.textContent=SES.nome[0].toUpperCase();
-  sbAv.style.background=SES.cor||'#2563EB';
+  document.getElementById('topnav').style.display='flex';
+  document.getElementById('app-body').style.display='block';
+  document.getElementById('tn-name').textContent=SES.nome.split(' ')[0];
+  document.getElementById('tn-role').textContent=SES.modo;
+  const av=document.getElementById('tn-av');
+  av.textContent=SES.nome[0];
+  av.style.background=SES.cor||'#2563EB';
   document.querySelectorAll('.admin-only').forEach(el=>el.style.display=isAdm()?'':'none');
   updBadge();
   goTo('dashboard');
@@ -684,12 +541,12 @@ function avHtml(nome,sz='sm'){
   const ini=(nome||'?')[0].toUpperCase(), col=acColor(nome||'?');
   return `<div class="av av-${sz}" style="background:${col}">${ini}</div>`;
 }
-function fd(d){ if(!d) return '—'; return new Date(d+'T12:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}); }
+function fdate(d){ if(!d||d==='—') return '—'; try{ return new Date(d+'T12:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}); }catch{ return d; } }
 function fmoney(v){ return 'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:0}); }
 function isAtr(t){ const h=new Date().toISOString().split('T')[0]; return t.prazo&&t.prazo<h&&t.status!=='FEITO'; }
 function sCor(s){ return {'A FAZER':'#64748B','FAZENDO':'#2563EB','FEITO':'#10B981','REFAZER':'#EF4444'}[s]||'#64748B'; }
 function sBdg(s){ const m={'A FAZER':'b-gray','FAZENDO':'b-blue','FEITO':'b-green','REFAZER':'b-red'}; return `<span class="badge ${m[s]||'b-gray'}">${s}</span>`; }
-function pBdg(p){ const m={Alta:'b-red',Média:'b-yellow',Baixa:'b-gray'}; const ic={Alta:'🔴',Média:'🟡',Baixa:'⚪'}; return `<span class="badge ${m[p]||'b-gray'}">${ic[p]||''} ${p}</span>`; }
+function pBdg(p){ const m={Alta:'b-red',Média:'b-yellow',Baixa:'b-gray'}; return `<span class="badge ${m[p]||'b-gray'}">${p}</span>`; }
 function projBdg(s){ const m={'Em andamento':'b-blue','Concluído':'b-green','Pausado':'b-orange','Cancelado':'b-red','Briefing':'b-gray'}; return `<span class="badge ${m[s]||'b-gray'}">${s}</span>`; }
 
 function toast(msg,type='success'){
@@ -706,96 +563,151 @@ function toast(msg,type='success'){
 // DASHBOARD
 // ============================================================
 function renderDash(){
-  const clis=DB.get('clientes')||[], projs=DB.get('projetos')||[], tars=DB.get('tarefas')||[];
-  const h=new Date().toISOString().split('T')[0];
+  const clis=DB.get('clientes')||[], projs=DB.get('projetos')||[], tars=DB.get('tarefas')||[], evs=DB.get('eventos')||[];
+  const hoje=new Date().toISOString().split('T')[0];
   const mrr=clis.filter(c=>c.mrr>0).reduce((s,c)=>s+c.mrr,0);
   const pAtv=projs.filter(p=>p.status==='Em andamento').length;
   const tPend=tars.filter(t=>t.status!=='FEITO').length;
   const atr=tars.filter(t=>isAtr(t)).length;
-  const sem=tars.filter(t=>{if(!t.prazo)return false;const df=(new Date(t.prazo+'T12:00')-new Date())/86400000;return df>=0&&df<=7;}).length;
+  const eHoje=evs.filter(e=>e.data===hoje).length;
 
-  const kpiMrr=isAdm()?`<div class="kpi k-green"><div class="kpi-label">MRR</div><div class="kpi-val">${fmoney(mrr)}</div><div class="kpi-sub">${clis.filter(c=>c.mrr>0).length} clientes ativos</div><div class="kpi-ic">💰</div></div>`:'';
-  const cols=isAdm()?4:3;
+  // Accent cards row (Operand style)
+  const accRow=`
+  <div class="acc-cards" style="margin-bottom:20px">
+    <div class="acc-card ac-user" style="display:flex;flex-direction:column;gap:4px">
+      <div style="display:flex;align-items:center;gap:11px">
+        <div class="av av-lg" style="background:${SES.cor||'#2563EB'}">${SES.nome[0]}</div>
+        <div>
+          <div style="font-size:14px;font-weight:800;color:var(--text)">${SES.nome}</div>
+          <div style="font-size:12px;color:var(--text2);text-transform:capitalize">${SES.cargo||SES.modo}</div>
+          <div style="font-size:11px;color:var(--text3)">Coeso Comunicação</div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-card ac-green" onclick="goTo('calendario')" style="cursor:pointer">
+      <div class="acc-card-title">📅 Agenda</div>
+      <div class="acc-card-val">${eHoje}</div>
+      <div class="acc-card-sub">evento${eHoje!==1?'s':''} hoje</div>
+      <div style="position:absolute;top:12px;right:14px;font-size:10px;opacity:.7;cursor:pointer">⋯</div>
+    </div>
+    <div class="acc-card ac-blue" onclick="goTo('tarefas')" style="cursor:pointer">
+      <div class="acc-card-title">✅ Tarefas</div>
+      <div class="acc-card-val">${tPend}</div>
+      <div class="acc-card-sub">pendentes ${atr>0?`· ${atr} atrasada${atr!==1?'s':''}`:'· tudo em dia ✓'}</div>
+      <div style="position:absolute;top:12px;right:14px;font-size:10px;opacity:.7;cursor:pointer">⋯</div>
+    </div>
+    <div class="acc-card ac-orange" onclick="${isAdm()?"goTo('financeiro')":"''"}">
+      <div class="acc-card-title">💰 ${isAdm()?'Financeiro':'Projetos'}</div>
+      <div class="acc-card-val">${isAdm()?fmoney(mrr):pAtv}</div>
+      <div class="acc-card-sub">${isAdm()?'MRR · '+clis.filter(c=>c.mrr>0).length+' clientes':pAtv+' projetos ativos'}</div>
+      <div style="position:absolute;top:12px;right:14px;font-size:10px;opacity:.7">⋯</div>
+    </div>
+  </div>`;
+
+  // Jobs e Tarefas Operand-style card
+  const aFazer=tars.filter(t=>t.status==='A FAZER').length;
+  const fazendo=tars.filter(t=>t.status==='FAZENDO').length;
+  const feito=tars.filter(t=>t.status==='FEITO').length;
+  const refazer=tars.filter(t=>t.status==='REFAZER').length;
+
+  const jobsCard=`
+  <div class="card">
+    <div class="ch">
+      <div class="ct" style="color:var(--accent)">Tarefas</div>
+      <span class="badge b-blue" style="cursor:pointer" onclick="goTo('tarefas')">Minha Pauta</span>
+      <button class="btn btn-ghost btn-sm" onclick="goTo('tarefas')" style="margin-left:4px">⋯</button>
+    </div>
+    <div style="padding:4px 20px 18px">
+      <div style="display:flex;align-items:center;gap:0;margin-bottom:14px">
+        <div style="text-align:center;padding:0 14px;border-right:1px solid var(--border2)">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">ATRASADAS</div>
+          <div class="cnum" style="background:var(--red-lt);color:var(--red);margin:0 auto">${atr}</div>
+        </div>
+        <div style="text-align:center;padding:0 14px;border-right:1px solid var(--border2)">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">HOJE</div>
+          <div class="cnum" style="background:var(--orange-lt);color:var(--orange);margin:0 auto">${fazendo}</div>
+        </div>
+        <div style="padding:0 14px;font-size:12px;color:var(--text2)">Total de ${tars.length} tarefas<br>no sistema.</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+        <div class="ib"><div class="ib-label">A Fazer</div><div style="font-size:17px;font-weight:800;color:var(--text2)">${aFazer}</div></div>
+        <div class="ib"><div class="ib-label">Fazendo</div><div style="font-size:17px;font-weight:800;color:var(--accent)">${fazendo}</div></div>
+        <div class="ib"><div class="ib-label">Feito</div><div style="font-size:17px;font-weight:800;color:var(--green)">${feito}</div></div>
+        <div class="ib"><div class="ib-label">Refazer</div><div style="font-size:17px;font-weight:800;color:var(--red)">${refazer}</div></div>
+      </div>
+    </div>
+  </div>`;
+
+  // Projetos card
+  const projCard=`
+  <div class="card">
+    <div class="ch"><div class="ct" style="color:var(--accent)">Projetos</div><button class="btn btn-ghost btn-sm" onclick="goTo('projetos')">Ver todos →</button></div>
+    <div style="padding:0 20px 16px">
+      ${projs.filter(p=>p.status==='Em andamento').slice(0,4).map(p=>{
+        const cl=getCli(p.clienteId);
+        return `<div class="sr" style="cursor:pointer" onclick="openProjD('${p.id}')">
+          <div style="width:9px;height:9px;border-radius:50%;background:${cl?.cor||'#2563EB'};flex-shrink:0"></div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.nome}</div>
+            <div style="font-size:11px;color:var(--text3)">${cl?.nome||'—'} · até ${fdate(p.dataFim)}</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <div style="font-size:11px;font-weight:700;color:var(--text2);margin-bottom:3px">${p.progresso}%</div>
+            <div class="prog" style="width:66px"><div class="prog-bar" style="width:${p.progresso}%;background:${cl?.cor||'var(--accent)'}"></div></div>
+          </div>
+        </div>`;
+      }).join('')||'<div class="empty"><div class="ico">📁</div><h3>Sem projetos ativos</h3></div>'}
+    </div>
+  </div>`;
+
+  // Outros módulos card (like Operand circles)
+  const propCard=`
+  <div class="card">
+    <div class="ch"><div class="ct" style="color:var(--accent)">Clientes Ativos</div><button class="btn btn-ghost btn-sm" onclick="goTo('clientes')">Ver todos →</button></div>
+    <div style="padding:4px 20px 18px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+        ${['Ativo','Prospecto','Inativo'].map((st,i)=>{
+          const n=clis.filter(c=>c.status===st).length;
+          const cls=['b-green','b-yellow','b-gray'];
+          const bgs=[{b:'var(--green-lt)',c:'var(--green)'},{b:'var(--yellow-lt)',c:'var(--yellow)'},{b:'#F3F4F6',c:'var(--text2)'}];
+          return `<div style="text-align:center">
+            <div style="font-size:11px;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">${st.toUpperCase()}</div>
+            <div class="cnum" style="background:${bgs[i].b};color:${bgs[i].c};margin:0 auto">${n}</div>
+          </div>`;
+        }).join('')}
+        <div style="font-size:12px;color:var(--text2);flex:1">${clis.filter(c=>c.status==='Ativo').length} clientes gerando receita.</div>
+      </div>
+      ${clis.filter(c=>c.status==='Ativo').slice(0,4).map(c=>`
+        <div class="sr" style="cursor:pointer" onclick="openCliD('${c.id}')">
+          ${avHtml(c.nome,'sm')}
+          <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">${c.nome}</div><div style="font-size:11px;color:var(--text3)">${c.segmento}</div></div>
+          ${isAdm()?`<div style="font-size:12px;font-weight:800;color:var(--green)">${fmoney(c.mrr)}</div>`:''}
+        </div>`).join('')}
+    </div>
+  </div>`;
+
+  // Próximos eventos card
+  const evCard=`
+  <div class="card">
+    <div class="ch"><div class="ct" style="color:var(--accent)">Próximos Eventos</div><button class="btn btn-ghost btn-sm" onclick="goTo('calendario')">Calendário →</button></div>
+    <div style="padding:0 20px 16px">
+      ${evs.filter(e=>e.data>=hoje).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,6).map(e=>`
+        <div class="ev-line">
+          <div class="ev-stripe" style="background:${e.cor}"></div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13px;font-weight:600">${e.titulo}</div>
+            <div style="font-size:11px;color:var(--text3)">${fdate(e.data)} · ${e.hora} · ${e.tipo}</div>
+          </div>
+        </div>`).join('')||'<div class="empty"><div class="ico">📅</div><h3>Nenhum evento</h3></div>'}
+    </div>
+  </div>`;
 
   document.getElementById('dash-c').innerHTML=`
-    <div class="kpi-grid" style="grid-template-columns:repeat(${cols},1fr)">
-      ${kpiMrr}
-      <div class="kpi k-blue"><div class="kpi-label">Projetos Ativos</div><div class="kpi-val">${pAtv}</div><div class="kpi-sub">de ${projs.length} no total</div><div class="kpi-ic">📁</div></div>
-      <div class="kpi k-orange"><div class="kpi-label">Tarefas Pendentes</div><div class="kpi-val">${tPend}</div><div class="kpi-sub">${sem} vencem essa semana</div><div class="kpi-ic">✅</div></div>
-      <div class="kpi k-red"><div class="kpi-label">Atrasadas</div><div class="kpi-val">${atr}</div><div class="kpi-sub">${atr>0?'Requer atenção':'Tudo em dia! ✓'}</div><div class="kpi-ic">⚠️</div></div>
-    </div>
-
-    <div class="g2 mb20">
-      <div class="card">
-        <div class="ch"><div><div class="ct">Projetos em Andamento</div><div class="cs">${pAtv} projetos ativos</div></div><button class="btn btn-ghost btn-sm" onclick="goTo('projetos')">Ver todos →</button></div>
-        <div style="padding:0 20px 16px">
-          ${projs.filter(p=>p.status==='Em andamento').map(p=>{
-            const cl=getCli(p.clienteId);
-            return `<div class="sr" style="cursor:pointer" onclick="goTo('projetos')">
-              <div style="width:8px;height:8px;border-radius:50%;background:${cl?.cor||'#2563EB'};flex-shrink:0"></div>
-              <div style="flex:1;min-width:0">
-                <div style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.nome}</div>
-                <div style="font-size:11px;color:var(--text3)">${cl?.nome||'—'} · até ${fd(p.dataFim)}</div>
-              </div>
-              <div style="text-align:right;flex-shrink:0">
-                <div style="font-size:11px;font-weight:700;color:var(--text2);margin-bottom:3px">${p.progresso}%</div>
-                <div class="prog" style="width:72px"><div class="prog-bar" style="width:${p.progresso}%;background:${cl?.cor||'var(--accent)'}"></div></div>
-              </div>
-            </div>`;
-          }).join('')||'<div class="empty"><div class="ico">📁</div><h3>Sem projetos ativos</h3></div>'}
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="ch"><div><div class="ct">Tarefas Prioritárias</div><div class="cs">Alta prioridade e atrasadas</div></div><button class="btn btn-ghost btn-sm" onclick="goTo('tarefas')">Ver todas →</button></div>
-        <div style="padding:0 20px 16px">
-          ${tars.filter(t=>t.status!=='FEITO').sort((a,b)=>{const ap=isAtr(a)?-1:({Alta:0,Média:1,Baixa:2}[a.prioridade]??3);const bp=isAtr(b)?-1:({Alta:0,Média:1,Baixa:2}[b.prioridade]??3);return ap-bp;}).slice(0,6).map(t=>{
-            const cl=getCli(t.clienteId), at=isAtr(t);
-            return `<div class="sr" style="cursor:pointer" onclick="openTD('${t.id}')">
-              <div style="width:8px;height:8px;border-radius:50%;background:${sCor(t.status)};flex-shrink:0"></div>
-              <div style="flex:1;min-width:0">
-                <div style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;${at?'color:var(--red)':''}">${t.titulo}</div>
-                <div style="font-size:11px;color:var(--text3)">${t.responsavel} · ${cl?.nome||'—'}</div>
-              </div>
-              ${at?'<span class="badge b-red" style="font-size:10px">Atrasada</span>':pBdg(t.prioridade)}
-            </div>`;
-          }).join('')||'<div class="empty"><div class="ico">✅</div><h3>Tudo em dia!</h3></div>'}
-        </div>
-      </div>
-    </div>
-
-    <div class="g2">
-      <div class="card">
-        <div class="ch"><div class="ct">Clientes Ativos</div><button class="btn btn-ghost btn-sm" onclick="goTo('clientes')">Ver todos →</button></div>
-        <div style="padding:0 20px 16px">
-          ${clis.filter(c=>c.status==='Ativo').slice(0,5).map(c=>`
-            <div class="sr" style="cursor:pointer" onclick="goTo('clientes')">
-              ${avHtml(c.nome,'sm')}
-              <div style="flex:1;min-width:0">
-                <div style="font-size:13px;font-weight:600">${c.nome}</div>
-                <div style="font-size:11px;color:var(--text3)">${c.segmento} · ${c.responsavel.split(' ')[0]}</div>
-              </div>
-              ${isAdm()?`<div style="font-size:12px;font-weight:700;color:var(--green)">${fmoney(c.mrr)}</div>`:''}
-            </div>`).join('')}
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="ch"><div class="ct">Próximos Eventos</div><button class="btn btn-ghost btn-sm" onclick="goTo('calendario')">Calendário →</button></div>
-        <div style="padding:0 20px 16px">
-          ${(DB.get('eventos')||[]).filter(e=>e.data>=h).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,5).map(e=>`
-            <div class="ev-line">
-              <div class="ev-stripe" style="background:${e.cor}"></div>
-              <div style="flex:1;min-width:0">
-                <div style="font-size:13px;font-weight:600">${e.titulo}</div>
-                <div style="font-size:11px;color:var(--text3)">${fd(e.data)} às ${e.hora} · ${e.responsavel.split(' ')[0]}</div>
-              </div>
-              <span class="badge b-gray" style="font-size:10px">${e.tipo}</span>
-            </div>`).join('')||'<div class="empty"><div class="ico">📅</div><h3>Nenhum evento</h3></div>'}
-        </div>
-      </div>
-    </div>
-  `;
+    ${accRow}
+    <div class="g2 mb16">
+      <div class="g2" style="gap:16px">${projCard}${jobsCard}</div>
+      <div class="g2" style="gap:16px">${propCard}${evCard}</div>
+    </div>`;
 }
 
 // ============================================================
@@ -806,7 +718,7 @@ function filterCli(v){ _cliF=v.toLowerCase(); renderCli(); }
 
 function renderCli(){
   let clis=DB.get('clientes')||[];
-  if(_cliF) clis=clis.filter(c=>c.nome.toLowerCase().includes(_cliF)||c.empresa.toLowerCase().includes(_cliF)||(c.segmento||'').toLowerCase().includes(_cliF));
+  if(_cliF) clis=clis.filter(c=>(c.nome+c.empresa+c.segmento).toLowerCase().includes(_cliF));
   document.getElementById('cli-c').innerHTML=`
     <div class="gauto">
       ${clis.map(c=>{
@@ -831,10 +743,10 @@ function renderCli(){
           </div>
           <div style="padding:9px 20px;border-top:1px solid var(--border2);display:flex;gap:7px;align-items:center">
             ${c.segmento?`<span class="badge b-purple">${c.segmento}</span>`:''}
-            ${c.dataInicio?`<span style="font-size:11px;color:var(--text3)">desde ${fd(c.dataInicio)}</span>`:''}
+            ${c.dataInicio?`<span style="font-size:11px;color:var(--text3)">desde ${fdate(c.dataInicio)}</span>`:''}
           </div>
         </div>`;
-      }).join('')||'<div class="empty" style="grid-column:1/-1"><div class="ico">🏢</div><h3>Nenhum cliente encontrado</h3><p>Adicione um novo cliente para começar.</p></div>'}
+      }).join('')||'<div class="empty" style="grid-column:1/-1"><div class="ico">🏢</div><h3>Nenhum cliente</h3><p>Adicione um novo cliente para começar.</p></div>'}
     </div>`;
 }
 
@@ -852,9 +764,9 @@ function openCliD(id){
         <div style="color:var(--text3);font-size:12px">${c.segmento||''}${c.email?' · '+c.email:''}</div>
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px">
-      <div style="background:var(--surface2);border-radius:9px;padding:11px"><div style="font-size:10px;color:var(--text3);margin-bottom:3px">RESPONSÁVEL</div><div style="font-weight:600">${c.responsavel}</div></div>
-      ${isAdm()?`<div style="background:var(--green-lt);border-radius:9px;padding:11px"><div style="font-size:10px;color:var(--green);margin-bottom:3px">MRR</div><div style="font-weight:800;font-size:16px;color:var(--green)">${fmoney(c.mrr)}</div></div>`:`<div style="background:var(--surface2);border-radius:9px;padding:11px"><div style="font-size:10px;color:var(--text3);margin-bottom:3px">STATUS</div><div style="font-weight:600">${c.status}</div></div>`}
+    <div class="gcols2" style="margin-bottom:14px">
+      <div class="ib"><div class="ib-label">Responsável</div><div class="ib-val">${c.responsavel}</div></div>
+      ${isAdm()?`<div class="ib" style="background:var(--green-lt)"><div class="ib-label" style="color:var(--green)">MRR</div><div style="font-weight:800;font-size:16px;color:var(--green)">${fmoney(c.mrr)}</div></div>`:`<div class="ib"><div class="ib-label">Status</div><div class="ib-val">${c.status}</div></div>`}
     </div>
     <div style="margin-bottom:13px">
       <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text3);letter-spacing:.5px;margin-bottom:7px">Projetos (${projs.length})</div>
@@ -864,7 +776,7 @@ function openCliD(id){
         ${projBdg(p.status)}
       </div>`).join('')||'<div style="font-size:12px;color:var(--text3)">Nenhum projeto</div>'}
     </div>
-    ${c.notas?`<div style="background:var(--surface2);border-radius:9px;padding:11px"><div style="font-size:10px;font-weight:700;color:var(--text3);margin-bottom:4px">NOTAS</div><div style="font-size:13px;color:var(--text2)">${c.notas}</div></div>`:''}
+    ${c.notas?`<div class="ib"><div class="ib-label">Notas</div><div style="font-size:13px;color:var(--text2)">${c.notas}</div></div>`:''}
   `;
   document.getElementById('m-footer').innerHTML=`<button class="btn btn-secondary" onclick="closeM()">Fechar</button><button class="btn btn-primary" onclick="closeM();showCliForm(getCli('${id}'),'editar')">✏️ Editar</button>`;
   openMBox();
@@ -873,31 +785,26 @@ function openCliD(id){
 // ============================================================
 // PROJETOS
 // ============================================================
-function setPV(v){
-  pView=v;
-  document.getElementById('pv-list').classList.toggle('active',v==='list');
-  document.getElementById('pv-kanban').classList.toggle('active',v==='kanban');
-  renderProj();
-}
+function setPV(v){ pView=v; document.getElementById('pv-list').classList.toggle('active',v==='list'); document.getElementById('pv-kanban').classList.toggle('active',v==='kanban'); renderProj(); }
 function renderProj(){ pView==='kanban'?renderProjKb():renderProjList(); }
 
 function renderProjList(){
   const projs=DB.get('projetos')||[];
   document.getElementById('proj-c').innerHTML=`
-    <div style="padding:18px;overflow-y:auto;flex:1">
+    <div class="pc">
       <div class="card" style="overflow:hidden">
         <table class="dt">
           <thead><tr><th>Projeto</th><th>Cliente</th><th>Responsável</th><th>Status</th><th>Progresso</th><th>Prazo</th><th></th></tr></thead>
           <tbody>
             ${projs.map(p=>{
-              const cl=getCli(p.clienteId), ven=p.dataFim&&new Date(p.dataFim+'T12:00')<new Date();
+              const cl=getCli(p.clienteId), ven=p.dataFim&&new Date(p.dataFim+'T12:00')<new Date()&&p.status!=='Concluído';
               return `<tr onclick="openProjD('${p.id}')">
-                <td><div style="font-weight:600">${p.nome}</div>${p.descricao?`<div style="font-size:11px;color:var(--text3)">${p.descricao.slice(0,52)}...</div>`:''}</td>
+                <td><div style="font-weight:600">${p.nome}</div></td>
                 <td>${cl?`<div style="display:flex;align-items:center;gap:5px">${avHtml(cl.nome,'sm')}<span>${cl.nome}</span></div>`:'—'}</td>
-                <td><div style="display:flex;align-items:center;gap:5px">${avHtml(p.responsavel,'sm')}<span style="font-size:12px">${p.responsavel.split(' ')[0]}</span></div></td>
+                <td>${avHtml(p.responsavel,'sm')}<span style="font-size:12px;margin-left:5px">${p.responsavel.split(' ')[0]}</span></td>
                 <td>${projBdg(p.status)}</td>
                 <td><div style="display:flex;align-items:center;gap:7px"><div class="prog" style="width:58px"><div class="prog-bar" style="width:${p.progresso}%"></div></div><span style="font-size:11px;font-weight:600">${p.progresso}%</span></div></td>
-                <td><span style="${ven&&p.status!=='Concluído'?'color:var(--red);font-weight:700':''}">${fd(p.dataFim)}</span></td>
+                <td><span style="${ven?'color:var(--red);font-weight:700':''}">${fdate(p.dataFim)}</span></td>
                 <td onclick="event.stopPropagation()"><div style="display:flex;gap:4px"><button class="btn btn-secondary btn-sm" onclick="showProjForm(getProj('${p.id}'),'editar')">✏️</button><button class="btn btn-danger btn-sm" onclick="delProj('${p.id}')">🗑️</button></div></td>
               </tr>`;
             }).join('')||'<tr><td colspan="7"><div class="empty"><div class="ico">📁</div><h3>Nenhum projeto</h3></div></td></tr>'}
@@ -912,7 +819,7 @@ function renderProjKb(){
   const stats=['Briefing','Em andamento','Pausado','Concluído'];
   const sCors={'Briefing':'#F59E0B','Em andamento':'#2563EB','Pausado':'#9CA3AF','Concluído':'#10B981'};
   document.getElementById('proj-c').innerHTML=`
-    <div style="padding:14px;overflow:hidden;flex:1;display:flex;flex-direction:column">
+    <div class="pc">
       <div class="kb-board">
         ${stats.map(st=>{
           const its=projs.filter(p=>p.status===st);
@@ -929,7 +836,7 @@ function renderProjKb(){
                   <div class="kb-card-title">${p.nome}</div>
                   <div style="font-size:11px;color:var(--text3);margin-bottom:7px">${cl?.nome||'—'}</div>
                   <div class="prog" style="margin-bottom:7px"><div class="prog-bar" style="width:${p.progresso}%;background:${sCors[st]}"></div></div>
-                  <div class="kb-meta">${avHtml(p.responsavel,'sm')}<span style="font-size:10px;color:var(--text3)">${fd(p.dataFim)}</span><span style="font-size:11px;font-weight:700">${p.progresso}%</span></div>
+                  <div class="kb-meta">${avHtml(p.responsavel,'sm')}<span style="font-size:10px;color:var(--text3)">${fdate(p.dataFim)}</span><span style="font-size:11px;font-weight:700">${p.progresso}%</span></div>
                 </div>`;
               }).join('')}
             </div>
@@ -951,16 +858,15 @@ function openProjD(id){
   document.getElementById('m-title').textContent=p.nome;
   document.getElementById('mbox').classList.add('mlg');
   document.getElementById('m-body').innerHTML=`
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px">
-      <div style="background:var(--surface2);border-radius:9px;padding:11px"><div style="font-size:10px;color:var(--text3);margin-bottom:3px">CLIENTE</div><div style="font-weight:600">${cl?.nome||'—'}</div></div>
-      <div style="background:var(--surface2);border-radius:9px;padding:11px"><div style="font-size:10px;color:var(--text3);margin-bottom:3px">STATUS</div>${projBdg(p.status)}</div>
-      <div style="background:var(--surface2);border-radius:9px;padding:11px"><div style="font-size:10px;color:var(--text3);margin-bottom:3px">RESPONSÁVEL</div><div style="font-weight:600">${p.responsavel}</div></div>
-      <div style="background:var(--surface2);border-radius:9px;padding:11px"><div style="font-size:10px;color:var(--text3);margin-bottom:3px">PRAZO</div><div style="font-weight:600">${fd(p.dataFim)}</div></div>
+    <div class="gcols2" style="margin-bottom:14px">
+      <div class="ib"><div class="ib-label">Cliente</div><div class="ib-val">${cl?.nome||'—'}</div></div>
+      <div class="ib"><div class="ib-label">Status</div>${projBdg(p.status)}</div>
+      <div class="ib"><div class="ib-label">Responsável</div><div class="ib-val">${p.responsavel}</div></div>
+      <div class="ib"><div class="ib-label">Prazo</div><div class="ib-val">${fdate(p.dataFim)}</div></div>
     </div>
     <div style="margin-bottom:14px">
       <div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:12px;font-weight:600;color:var(--text2)">Progresso</span><span style="font-size:12px;font-weight:800">${p.progresso}%</span></div>
-      <input type="range" min="0" max="100" value="${p.progresso}" style="width:100%;accent-color:var(--accent)" oninput="this.nextElementSibling.textContent=this.value+'%'" onchange="updPjProg('${id}',this.value)">
-      <div style="font-size:11px;color:var(--text3);text-align:right">${p.progresso}%</div>
+      <input type="range" min="0" max="100" value="${p.progresso}" style="width:100%;accent-color:var(--accent)" onchange="updPjProg('${id}',this.value)">
     </div>
     <div>
       <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text3);letter-spacing:.5px;margin-bottom:7px">Tarefas (${tars.length})</div>
@@ -979,27 +885,31 @@ function delProj(id){ if(!confirm('Excluir projeto?')) return; DB.set('projetos'
 function setTV(v){ tView=v; document.getElementById('tv-list').classList.toggle('active',v==='list'); document.getElementById('tv-kanban').classList.toggle('active',v==='kanban'); renderTar(); }
 function renderTar(){ tView==='kanban'?renderTarKb():renderTarList(); }
 
-function renderTarList(){
+function getTarsFilt(){
   let tars=DB.get('tarefas')||[];
   const sf=document.getElementById('ft-status')?.value, pf=document.getElementById('ft-prio')?.value;
   if(sf) tars=tars.filter(t=>t.status===sf);
   if(pf) tars=tars.filter(t=>t.prioridade===pf);
-  tars.sort((a,b)=>{ const aa=isAtr(a)?-1:({Alta:0,Média:1,Baixa:2}[a.prioridade]??3); const ba=isAtr(b)?-1:({Alta:0,Média:1,Baixa:2}[b.prioridade]??3); return aa-ba; });
+  return tars;
+}
+
+function renderTarList(){
+  const tars=getTarsFilt().sort((a,b)=>{ const aa=isAtr(a)?-1:({Alta:0,Média:1,Baixa:2}[a.prioridade]??3); const ba=isAtr(b)?-1:({Alta:0,Média:1,Baixa:2}[b.prioridade]??3); return aa-ba; });
   document.getElementById('tar-c').innerHTML=`
-    <div style="padding:18px;overflow-y:auto;flex:1">
+    <div class="pc">
       <div class="card" style="overflow:hidden">
         <table class="dt">
           <thead><tr><th>Tarefa</th><th>Cliente / Projeto</th><th>Responsável</th><th>Prioridade</th><th>Status</th><th>Prazo</th><th></th></tr></thead>
           <tbody>
             ${tars.map(t=>{
               const cl=getCli(t.clienteId), pj=getProj(t.projetoId), at=isAtr(t);
-              return `<tr onclick="openTD('${t.id}')" style="${at?'background:var(--red-lt)':''}">
-                <td><div style="font-weight:600;${at?'color:var(--red)':''}">${t.titulo}</div>${t.descricao?`<div style="font-size:11px;color:var(--text3)">${t.descricao.slice(0,46)}</div>`:''}</td>
+              return `<tr onclick="openTD('${t.id}')" style="${at?'background:#FEF2F2':''}">
+                <td><div style="font-weight:600;${at?'color:var(--red)':''}">${t.titulo}</div></td>
                 <td><div style="font-size:12px;font-weight:600">${cl?.nome||'—'}</div><div style="font-size:11px;color:var(--text3)">${pj?.nome||'—'}</div></td>
                 <td><div style="display:flex;align-items:center;gap:5px">${avHtml(t.responsavel,'sm')}<span style="font-size:12px">${t.responsavel.split(' ')[0]}</span></div></td>
                 <td>${pBdg(t.prioridade)}</td>
                 <td>${sBdg(t.status)}</td>
-                <td><span style="${at?'color:var(--red);font-weight:700':''}">${fd(t.prazo)}${at?' ⚠️':''}</span></td>
+                <td><span style="${at?'color:var(--red);font-weight:700':''}">${fdate(t.prazo)}${at?' ⚠️':''}</span></td>
                 <td onclick="event.stopPropagation()"><button class="btn btn-danger btn-sm" onclick="delTar('${t.id}')">🗑️</button></td>
               </tr>`;
             }).join('')||'<tr><td colspan="7"><div class="empty"><div class="ico">✅</div><h3>Nenhuma tarefa</h3></div></td></tr>'}
@@ -1010,14 +920,11 @@ function renderTarList(){
 }
 
 function renderTarKb(){
-  let tars=DB.get('tarefas')||[];
-  const sf=document.getElementById('ft-status')?.value, pf=document.getElementById('ft-prio')?.value;
-  if(sf) tars=tars.filter(t=>t.status===sf);
-  if(pf) tars=tars.filter(t=>t.prioridade===pf);
+  const tars=getTarsFilt();
   const stats=['A FAZER','FAZENDO','FEITO','REFAZER'];
   const sc2={'A FAZER':'#64748B','FAZENDO':'#2563EB','FEITO':'#10B981','REFAZER':'#EF4444'};
   document.getElementById('tar-c').innerHTML=`
-    <div style="padding:14px;overflow:hidden;flex:1;display:flex;flex-direction:column">
+    <div class="pc">
       <div class="kb-board">
         ${stats.map(st=>{
           const its=tars.filter(t=>t.status===st);
@@ -1034,7 +941,7 @@ function renderTarKb(){
                   ${at?'<div style="font-size:10px;color:var(--red);font-weight:700;margin-bottom:4px">⚠️ ATRASADA</div>':''}
                   <div class="kb-card-title">${t.titulo}</div>
                   <div style="font-size:11px;color:var(--text3);margin-bottom:7px">${cl?.nome||'—'}</div>
-                  <div class="kb-meta">${avHtml(t.responsavel,'sm')}${pBdg(t.prioridade)}<span style="font-size:10px;color:${at?'var(--red)':'var(--text3)'};margin-left:auto">${fd(t.prazo)}</span></div>
+                  <div class="kb-meta">${avHtml(t.responsavel,'sm')}${pBdg(t.prioridade)}<span style="font-size:10px;color:${at?'var(--red)':'var(--text3)'};margin-left:auto">${fdate(t.prazo)}</span></div>
                 </div>`;
               }).join('')}
             </div>
@@ -1055,29 +962,27 @@ function openTD(id){
   document.getElementById('m-title').textContent=t.titulo;
   document.getElementById('mbox').classList.add('mlg');
   document.getElementById('m-body').innerHTML=`
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:14px">
-      <div style="background:var(--surface2);border-radius:9px;padding:11px"><div style="font-size:10px;color:var(--text3);margin-bottom:4px">STATUS</div>
-        <select class="fi" style="padding:4px 8px;font-size:12px;font-weight:600" onchange="updTSt('${id}',this.value)">
+    <div class="gcols3" style="margin-bottom:14px">
+      <div class="ib"><div class="ib-label">Status</div>
+        <select class="fi" style="margin-top:4px;padding:5px 8px;font-size:12px" onchange="updTSt('${id}',this.value)">
           ${['A FAZER','FAZENDO','FEITO','REFAZER'].map(s=>`<option ${t.status===s?'selected':''}>${s}</option>`).join('')}
         </select>
       </div>
-      <div style="background:var(--surface2);border-radius:9px;padding:11px"><div style="font-size:10px;color:var(--text3);margin-bottom:4px">PRIORIDADE</div>${pBdg(t.prioridade)}</div>
-      <div style="background:var(--surface2);border-radius:9px;padding:11px"><div style="font-size:10px;color:var(--text3);margin-bottom:4px">PRAZO</div><div style="font-size:13px;font-weight:600;${isAtr(t)?'color:var(--red)':''}">${fd(t.prazo)}${isAtr(t)?' ⚠️':''}</div></div>
+      <div class="ib"><div class="ib-label">Prioridade</div><div style="margin-top:4px">${pBdg(t.prioridade)}</div></div>
+      <div class="ib"><div class="ib-label">Prazo</div><div class="ib-val" style="${isAtr(t)?'color:var(--red)':''}">${fdate(t.prazo)}${isAtr(t)?' ⚠️':''}</div></div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px">
-      <div style="background:var(--surface2);border-radius:9px;padding:11px"><div style="font-size:10px;color:var(--text3);margin-bottom:4px">RESPONSÁVEL</div><div style="display:flex;align-items:center;gap:6px">${avHtml(t.responsavel,'sm')}<span style="font-weight:600">${t.responsavel}</span></div></div>
-      <div style="background:var(--surface2);border-radius:9px;padding:11px"><div style="font-size:10px;color:var(--text3);margin-bottom:4px">CLIENTE</div><div style="font-weight:600">${cl?.nome||'—'}</div></div>
+    <div class="gcols2" style="margin-bottom:14px">
+      <div class="ib"><div class="ib-label">Responsável</div><div style="display:flex;align-items:center;gap:6px;margin-top:4px">${avHtml(t.responsavel,'sm')}<span style="font-weight:600">${t.responsavel}</span></div></div>
+      <div class="ib"><div class="ib-label">Cliente / Projeto</div><div class="ib-val">${cl?.nome||'—'}</div><div style="font-size:11px;color:var(--text3)">${pj?.nome||''}</div></div>
     </div>
-    ${t.descricao?`<div style="margin-bottom:14px"><div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Descrição</div><div style="font-size:13px;color:var(--text2);line-height:1.6">${t.descricao}</div></div>`:''}
+    ${t.descricao?`<div class="ib" style="margin-bottom:14px"><div class="ib-label">Descrição</div><div style="font-size:13px;color:var(--text2);line-height:1.6;margin-top:4px">${t.descricao}</div></div>`:''}
     ${t.checklist?.length?`<div style="margin-bottom:14px">
       <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px">Checklist (${t.checklist.filter(c=>c.ok).length}/${t.checklist.length})</div>
       ${t.checklist.map((c,i)=>`<div style="display:flex;align-items:center;gap:7px;padding:4px 0"><input type="checkbox" ${c.ok?'checked':''} onchange="togCk('${id}',${i},this.checked)"><span style="font-size:13px;${c.ok?'text-decoration:line-through;color:var(--text3)':''}">${c.t}</span></div>`).join('')}
     </div>`:''}
     <div>
       <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px">Comentários</div>
-      <div id="coms-${id}">
-        ${(t.comentarios||[]).map(c=>`<div style="display:flex;gap:7px;margin-bottom:9px">${avHtml(c.autor,'sm')}<div style="background:var(--surface2);border-radius:0 9px 9px 9px;padding:7px 11px;flex:1"><div style="font-size:11px;font-weight:700;margin-bottom:2px">${c.autor} <span style="color:var(--text3);font-weight:400">${c.data}</span></div><div style="font-size:13px">${c.texto}</div></div></div>`).join('')||'<div style="font-size:12px;color:var(--text3);margin-bottom:9px">Nenhum comentário ainda.</div>'}
-      </div>
+      ${(t.comentarios||[]).map(c=>`<div style="display:flex;gap:7px;margin-bottom:9px">${avHtml(c.autor,'sm')}<div style="background:var(--surface2);border-radius:0 9px 9px 9px;padding:7px 11px;flex:1"><div style="font-size:11px;font-weight:700;margin-bottom:2px">${c.autor} <span style="color:var(--text3);font-weight:400">${c.data}</span></div><div style="font-size:13px">${c.texto}</div></div></div>`).join('')||'<div style="font-size:12px;color:var(--text3);margin-bottom:9px">Nenhum comentário ainda.</div>'}
       <div style="display:flex;gap:7px;margin-top:7px">
         <input id="nc-${id}" class="fi" placeholder="Adicionar comentário..." style="flex:1" onkeydown="if(event.key==='Enter')addCom('${id}')">
         <button class="btn btn-primary btn-sm" onclick="addCom('${id}')">Enviar</button>
@@ -1089,7 +994,7 @@ function openTD(id){
 
 function updTSt(id,st){ const ts=DB.get('tarefas')||[]; const t=ts.find(x=>x.id===id); if(t){t.status=st;DB.set('tarefas',ts);updBadge();} }
 function togCk(id,i,v){ const ts=DB.get('tarefas')||[]; const t=ts.find(x=>x.id===id); if(t&&t.checklist[i]){t.checklist[i].ok=v;DB.set('tarefas',ts);} }
-function addCom(id){ const inp=document.getElementById('nc-'+id); const txt=inp.value.trim(); if(!txt) return; const ts=DB.get('tarefas')||[]; const t=ts.find(x=>x.id===id); if(!t) return; if(!t.comentarios) t.comentarios=[]; t.comentarios.push({autor:SES.nome,texto:txt,data:new Date().toLocaleDateString('pt-BR')}); DB.set('tarefas',ts); inp.value=''; openTD(id); }
+function addCom(id){ const inp=document.getElementById('nc-'+id); if(!inp) return; const txt=inp.value.trim(); if(!txt) return; const ts=DB.get('tarefas')||[]; const t=ts.find(x=>x.id===id); if(!t) return; if(!t.comentarios) t.comentarios=[]; t.comentarios.push({autor:SES.nome,texto:txt,data:new Date().toLocaleDateString('pt-BR')}); DB.set('tarefas',ts); inp.value=''; openTD(id); }
 function delTar(id){ if(!confirm('Excluir tarefa?')) return; DB.set('tarefas',(DB.get('tarefas')||[]).filter(t=>t.id!==id)); renderTar(); updBadge(); toast('Tarefa excluída'); }
 
 // ============================================================
@@ -1101,24 +1006,26 @@ function renderCal(){
   const mns=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
   document.getElementById('cal-title').textContent=`${mns[m]} ${y}`;
   const fd1=new Date(y,m,1).getDay(), dim=new Date(y,m+1,0).getDate(), today=new Date().toISOString().split('T')[0];
-  let days=''; const dhs=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-  days+=dhs.map(d=>`<div class="cal-dh">${d}</div>`).join('');
-  const pd=new Date(y,m,0).getDate(); for(let i=fd1-1;i>=0;i--) days+=`<div class="cal-day other"><div class="cal-dn" style="color:var(--text3)">${pd-i}</div></div>`;
+  const dhs=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const pd=new Date(y,m,0).getDate();
+  let days=dhs.map(d=>`<div class="cal-dh">${d}</div>`).join('');
+  for(let i=fd1-1;i>=0;i--) days+=`<div class="cal-day other"><div class="cal-dn" style="color:var(--text3)">${pd-i}</div></div>`;
   for(let d=1;d<=dim;d++){
     const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const isT=ds===today, des=evs.filter(e=>e.data===ds);
     days+=`<div class="cal-day ${isT?'today':''}"><div class="cal-dn">${d}</div>${des.slice(0,3).map(e=>`<div class="cal-ev" style="background:${e.cor}22;color:${e.cor}" title="${e.titulo}">${e.hora} ${e.titulo}</div>`).join('')}${des.length>3?`<div style="font-size:9px;color:var(--text3)">+${des.length-3}</div>`:''}</div>`;
   }
-  const tc=Math.ceil((fd1+dim)/7)*7; for(let i=1;i<=tc-fd1-dim;i++) days+=`<div class="cal-day other"><div class="cal-dn" style="color:var(--text3)">${i}</div></div>`;
+  const tc=Math.ceil((fd1+dim)/7)*7;
+  for(let i=1;i<=tc-fd1-dim;i++) days+=`<div class="cal-day other"><div class="cal-dn" style="color:var(--text3)">${i}</div></div>`;
   document.getElementById('cal-c').innerHTML=`
-    <div class="g2 mb16" style="grid-template-columns:2fr 1fr">
-      <div class="cal-grid">${days}</div>
+    <div class="g2" style="gap:16px;align-items:start">
+      <div class="cal-wrap"><div class="cal-grid">${days}</div></div>
       <div class="card">
-        <div class="ch"><div class="ct">Próximos Eventos</div></div>
+        <div class="ch"><div class="ct" style="color:var(--accent)">Próximos Eventos</div></div>
         <div style="padding:0 16px 14px">
           ${evs.filter(e=>e.data>=today).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,8).map(e=>`
             <div class="ev-line"><div class="ev-stripe" style="background:${e.cor}"></div>
-            <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">${e.titulo}</div><div style="font-size:11px;color:var(--text3)">${fd(e.data)} · ${e.hora} · ${e.tipo}</div></div></div>`).join('')||'<div style="font-size:12px;color:var(--text3);padding-top:6px">Nenhum evento.</div>'}
+            <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">${e.titulo}</div><div style="font-size:11px;color:var(--text3)">${fdate(e.data)} · ${e.hora} · ${e.tipo}</div></div></div>`).join('')||'<div style="font-size:12px;color:var(--text3);padding-top:6px">Nenhum evento.</div>'}
         </div>
       </div>
     </div>`;
@@ -1132,7 +1039,7 @@ function renderEq(){
   document.getElementById('eq-c').innerHTML=`
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px">
       ${cols.map(c=>{
-        const mine=tars.filter(t=>t.responsavel===c.nome||t.responsavel===c.nome.split(' ')[0]);
+        const mine=tars.filter(t=>t.responsavel===c.nome);
         const faz=mine.filter(t=>t.status==='FAZENDO').length, af=mine.filter(t=>t.status==='A FAZER').length, ft=mine.filter(t=>t.status==='FEITO').length, tot=mine.length;
         const pct=tot>0?Math.round(ft/tot*100):0;
         return `<div class="card" style="padding:18px">
@@ -1146,9 +1053,9 @@ function renderEq(){
             ${isAdm()?`<button class="btn btn-ghost btn-sm" onclick="showColForm((DB.get('colaboradores')||[]).find(x=>x.id==='${c.id}')||{},'editar')">✏️</button>`:''}
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:13px">
-            <div style="text-align:center;background:var(--surface2);border-radius:8px;padding:9px 5px"><div style="font-size:17px;font-weight:800;color:var(--accent)">${faz}</div><div style="font-size:10px;color:var(--text3)">Fazendo</div></div>
-            <div style="text-align:center;background:var(--surface2);border-radius:8px;padding:9px 5px"><div style="font-size:17px;font-weight:800;color:var(--orange)">${af}</div><div style="font-size:10px;color:var(--text3)">A Fazer</div></div>
-            <div style="text-align:center;background:var(--surface2);border-radius:8px;padding:9px 5px"><div style="font-size:17px;font-weight:800;color:var(--green)">${ft}</div><div style="font-size:10px;color:var(--text3)">Feitas</div></div>
+            <div class="ib" style="text-align:center"><div style="font-size:17px;font-weight:800;color:var(--accent)">${faz}</div><div style="font-size:10px;color:var(--text3)">Fazendo</div></div>
+            <div class="ib" style="text-align:center"><div style="font-size:17px;font-weight:800;color:var(--orange)">${af}</div><div style="font-size:10px;color:var(--text3)">A Fazer</div></div>
+            <div class="ib" style="text-align:center"><div style="font-size:17px;font-weight:800;color:var(--green)">${ft}</div><div style="font-size:10px;color:var(--text3)">Feitas</div></div>
           </div>
           <div>
             <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:11px;color:var(--text2)">Taxa de conclusão</span><span style="font-size:11px;font-weight:700">${pct}%</span></div>
@@ -1175,19 +1082,15 @@ function renderFin(){
   const ml=m6.map(x=>['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][parseInt(x.split('-')[1])-1]);
   const rm=m6.map(mes=>lancs.filter(l=>l.tipo==='Receita'&&l.data.startsWith(mes)).reduce((s,l)=>s+l.valor,0));
   const dm=m6.map(mes=>lancs.filter(l=>l.tipo==='Despesa'&&l.data.startsWith(mes)).reduce((s,l)=>s+l.valor,0));
-
   document.getElementById('fin-c').innerHTML=`
-    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
+    <div class="kpi-grid" style="margin-bottom:20px">
       <div class="kpi k-green"><div class="kpi-label">MRR</div><div class="kpi-val" style="font-size:21px">${fmoney(mrr)}</div><div class="kpi-sub">${clis.filter(c=>c.mrr>0).length} clientes</div><div class="kpi-ic">💰</div></div>
       <div class="kpi k-blue"><div class="kpi-label">Receitas (6m)</div><div class="kpi-val" style="font-size:21px">${fmoney(rec)}</div><div class="kpi-sub">Acumulado</div><div class="kpi-ic">📈</div></div>
       <div class="kpi k-red"><div class="kpi-label">Despesas (6m)</div><div class="kpi-val" style="font-size:21px">${fmoney(desp)}</div><div class="kpi-sub">Acumulado</div><div class="kpi-ic">📉</div></div>
       <div class="kpi ${lucro>=0?'k-green':'k-red'}"><div class="kpi-label">Lucro Líquido</div><div class="kpi-val" style="font-size:21px;color:var(--${lucro>=0?'green':'red'})">${fmoney(lucro)}</div><div class="kpi-sub">Resultado</div><div class="kpi-ic">⚖️</div></div>
     </div>
-    <div class="g2 mb20">
-      <div class="card" style="padding:20px">
-        <div class="ct mb16">Receitas vs Despesas</div>
-        <canvas id="ch-fin" height="210"></canvas>
-      </div>
+    <div class="g2" style="margin-bottom:20px">
+      <div class="card" style="padding:20px"><div class="ct" style="margin-bottom:16px">Receitas vs Despesas</div><canvas id="ch-fin" height="210"></canvas></div>
       <div class="card">
         <div class="ch"><div class="ct">MRR por Cliente</div></div>
         <div style="padding:0 20px 14px">
@@ -1201,7 +1104,7 @@ function renderFin(){
         </div>
       </div>
     </div>
-    <div class="card">
+    <div class="card" style="overflow:hidden">
       <div class="ch"><div class="ct">Lançamentos Recentes</div></div>
       <table class="dt">
         <thead><tr><th>Descrição</th><th>Categoria</th><th>Tipo</th><th>Data</th><th>Valor</th></tr></thead>
@@ -1210,13 +1113,12 @@ function renderFin(){
             <td>${l.descricao}</td>
             <td><span class="badge b-gray">${l.categoria}</span></td>
             <td>${l.tipo==='Receita'?'<span class="badge b-green">Receita</span>':'<span class="badge b-red">Despesa</span>'}</td>
-            <td>${fd(l.data)}</td>
+            <td>${fdate(l.data)}</td>
             <td style="font-weight:700;color:var(--${l.tipo==='Receita'?'green':'red'})">${l.tipo==='Receita'?'+':'−'} ${fmoney(l.valor)}</td>
           </tr>`).join('')}
         </tbody>
       </table>
     </div>`;
-
   setTimeout(()=>{
     const ctx=document.getElementById('ch-fin'); if(!ctx) return;
     if(ctx._ch) ctx._ch.destroy();
@@ -1233,23 +1135,21 @@ function renderFin(){
 function renderRel(){
   const tars=DB.get('tarefas')||[], projs=DB.get('projetos')||[], cols=DB.get('colaboradores')||[];
   const sc={};['A FAZER','FAZENDO','FEITO','REFAZER'].forEach(s=>sc[s]=tars.filter(t=>t.status===s).length);
+  const atr=tars.filter(t=>isAtr(t)).length, conc=tars.filter(t=>t.status==='FEITO').length;
   const colP=cols.map(c=>{
-    const mine=tars.filter(t=>t.responsavel===c.nome||t.responsavel===c.nome.split(' ')[0]);
+    const mine=tars.filter(t=>t.responsavel===c.nome);
     const ft=mine.filter(t=>t.status==='FEITO').length, tot=mine.length;
     return {...c,ft,tot,pct:tot>0?Math.round(ft/tot*100):0};
   }).sort((a,b)=>b.pct-a.pct);
-  const atr=tars.filter(t=>isAtr(t)).length;
-  const conc=tars.filter(t=>t.status==='FEITO').length;
-
   document.getElementById('rel-c').innerHTML=`
-    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
-      <div class="kpi k-blue"><div class="kpi-label">Total de Tarefas</div><div class="kpi-val">${tars.length}</div><div class="kpi-sub">${conc} concluídas</div><div class="kpi-ic">📋</div></div>
-      <div class="kpi k-green"><div class="kpi-label">Taxa de Conclusão</div><div class="kpi-val">${tars.length>0?Math.round(conc/tars.length*100):0}%</div><div class="kpi-sub">das tarefas feitas</div><div class="kpi-ic">✅</div></div>
+    <div class="kpi-grid" style="margin-bottom:20px">
+      <div class="kpi k-blue"><div class="kpi-label">Total Tarefas</div><div class="kpi-val">${tars.length}</div><div class="kpi-sub">${conc} concluídas</div><div class="kpi-ic">📋</div></div>
+      <div class="kpi k-green"><div class="kpi-label">Taxa Conclusão</div><div class="kpi-val">${tars.length>0?Math.round(conc/tars.length*100):0}%</div><div class="kpi-sub">das tarefas</div><div class="kpi-ic">✅</div></div>
       <div class="kpi k-red"><div class="kpi-label">Atrasadas</div><div class="kpi-val">${atr}</div><div class="kpi-sub">requerem atenção</div><div class="kpi-ic">⚠️</div></div>
-      <div class="kpi k-orange"><div class="kpi-label">Projetos Ativos</div><div class="kpi-val">${projs.filter(p=>p.status==='Em andamento').length}</div><div class="kpi-sub">de ${projs.length} projetos</div><div class="kpi-ic">📁</div></div>
+      <div class="kpi k-orange"><div class="kpi-label">Proj. Ativos</div><div class="kpi-val">${projs.filter(p=>p.status==='Em andamento').length}</div><div class="kpi-sub">de ${projs.length} total</div><div class="kpi-ic">📁</div></div>
     </div>
-    <div class="g2 mb20">
-      <div class="card" style="padding:20px"><div class="ct mb16">Status das Tarefas</div><canvas id="ch-st" height="210"></canvas></div>
+    <div class="g2" style="margin-bottom:20px">
+      <div class="card" style="padding:20px"><div class="ct" style="margin-bottom:16px">Status das Tarefas</div><canvas id="ch-st" height="210"></canvas></div>
       <div class="card">
         <div class="ch"><div class="ct">Produtividade por Colaborador</div></div>
         <div style="padding:0 20px 14px">
@@ -1262,23 +1162,7 @@ function renderRel(){
           </div>`).join('')}
         </div>
       </div>
-    </div>
-    <div class="card">
-      <div class="ch"><div class="ct">Status dos Projetos</div></div>
-      <table class="dt">
-        <thead><tr><th>Projeto</th><th>Cliente</th><th>Status</th><th>Progresso</th><th>Prazo</th></tr></thead>
-        <tbody>
-          ${projs.map(p=>`<tr>
-            <td style="font-weight:600">${p.nome}</td>
-            <td>${getCli(p.clienteId)?.nome||'—'}</td>
-            <td>${projBdg(p.status)}</td>
-            <td><div style="display:flex;align-items:center;gap:7px"><div class="prog" style="width:66px"><div class="prog-bar" style="width:${p.progresso}%"></div></div><span style="font-size:11px;font-weight:600">${p.progresso}%</span></div></td>
-            <td>${fd(p.dataFim)}</td>
-          </tr>`).join('')}
-        </tbody>
-      </table>
     </div>`;
-
   setTimeout(()=>{
     const ctx=document.getElementById('ch-st'); if(!ctx) return;
     if(ctx._ch) ctx._ch.destroy();
@@ -1287,13 +1171,13 @@ function renderRel(){
 }
 
 // ============================================================
-// MODALS & FORMS
+// MODALS
 // ============================================================
 function openMBox(){ document.getElementById('moverlay').classList.add('open'); }
 function closeM(){ document.getElementById('moverlay').classList.remove('open'); document.getElementById('mbox').classList.remove('mlg'); }
 
 let _eid=null;
-function openM(type, editId){
+function openM(type,editId){
   _eid=editId||null;
   document.getElementById('mbox').classList.remove('mlg');
   if(type==='tarefa') showTarForm(_eid?(DB.get('tarefas')||[]).find(t=>t.id===_eid)||{}:{});
@@ -1311,11 +1195,11 @@ function showTarForm(t){
   document.getElementById('m-body').innerHTML=`
     <div class="fg"><label class="fl">Título *</label><input id="f-tit" class="fi" placeholder="Título da tarefa" value="${t.titulo||''}"></div>
     <div class="fg"><label class="fl">Descrição</label><textarea id="f-dsc" class="fi" placeholder="Descrição...">${t.descricao||''}</textarea></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+    <div class="gcols2">
       <div class="fg"><label class="fl">Cliente</label><select id="f-cli" class="fi"><option value="">—</option>${clis.map(c=>`<option value="${c.id}" ${t.clienteId===c.id?'selected':''}>${c.nome}</option>`).join('')}</select></div>
       <div class="fg"><label class="fl">Projeto</label><select id="f-prj" class="fi"><option value="">—</option>${projs.map(p=>`<option value="${p.id}" ${t.projetoId===p.id?'selected':''}>${p.nome}</option>`).join('')}</select></div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px">
+    <div class="gcols3">
       <div class="fg"><label class="fl">Responsável *</label><select id="f-rsp" class="fi">${cols.map(c=>`<option ${t.responsavel===c.nome?'selected':''}>${c.nome}</option>`).join('')}</select></div>
       <div class="fg"><label class="fl">Prioridade</label><select id="f-pri" class="fi">${['Alta','Média','Baixa'].map(p=>`<option ${t.prioridade===p?'selected':''}>${p}</option>`).join('')}</select></div>
       <div class="fg"><label class="fl">Status</label><select id="f-sta" class="fi">${['A FAZER','FAZENDO','FEITO','REFAZER'].map(s=>`<option ${t.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
@@ -1323,7 +1207,6 @@ function showTarForm(t){
     <div class="fg"><label class="fl">Prazo</label><input id="f-prz" class="fi" type="date" value="${t.prazo||''}"></div>`;
   document.getElementById('m-footer').innerHTML=`<button class="btn btn-secondary" onclick="closeM()">Cancelar</button><button class="btn btn-primary" onclick="saveTar()">💾 Salvar</button>`;
 }
-
 function saveTar(){
   const tit=document.getElementById('f-tit').value.trim(); if(!tit){alert('Título obrigatório');return;}
   const ts=DB.get('tarefas')||[];
@@ -1339,22 +1222,21 @@ function showCliForm(c,mode){
   document.getElementById('m-body').innerHTML=`
     <div class="fg"><label class="fl">Nome *</label><input id="f-nm" class="fi" placeholder="Nome do cliente" value="${c.nome||''}"></div>
     <div class="fg"><label class="fl">Empresa</label><input id="f-emp" class="fi" placeholder="Nome da empresa" value="${c.empresa||''}"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+    <div class="gcols2">
       <div class="fg"><label class="fl">Email</label><input id="f-em" class="fi" type="email" placeholder="email@empresa.com" value="${c.email||''}"></div>
       <div class="fg"><label class="fl">Telefone</label><input id="f-tel" class="fi" placeholder="(11) 9 0000-0000" value="${c.telefone||''}"></div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+    <div class="gcols2">
       <div class="fg"><label class="fl">Segmento</label><input id="f-seg" class="fi" placeholder="Ex: Energia, Fitness..." value="${c.segmento||''}"></div>
       <div class="fg"><label class="fl">Responsável</label><select id="f-rsp" class="fi">${cols.map(col=>`<option ${c.responsavel===col.nome?'selected':''}>${col.nome}</option>`).join('')}</select></div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+    <div class="gcols2">
       <div class="fg"><label class="fl">Status</label><select id="f-st" class="fi">${['Ativo','Prospecto','Inativo','Encerrado'].map(s=>`<option ${c.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
       ${isAdm()?`<div class="fg"><label class="fl">MRR (R$)</label><input id="f-mrr" class="fi" type="number" placeholder="0" value="${c.mrr||0}"></div>`:'<div></div>'}
     </div>
     <div class="fg"><label class="fl">Notas</label><textarea id="f-not" class="fi" placeholder="Observações...">${c.notas||''}</textarea></div>`;
   document.getElementById('m-footer').innerHTML=`<button class="btn btn-secondary" onclick="closeM()">Cancelar</button><button class="btn btn-primary" onclick="saveCli('${c.id||''}')">💾 Salvar</button>`;
 }
-
 function saveCli(eid){
   const nm=document.getElementById('f-nm').value.trim(); if(!nm){alert('Nome obrigatório');return;}
   const clis=DB.get('clientes')||[];
@@ -1369,29 +1251,28 @@ function showProjForm(p,mode){
   document.getElementById('m-title').textContent=mode==='novo'?'Novo Projeto':'Editar Projeto';
   document.getElementById('m-body').innerHTML=`
     <div class="fg"><label class="fl">Nome *</label><input id="f-nm" class="fi" placeholder="Nome do projeto" value="${p.nome||''}"></div>
-    <div class="fg"><label class="fl">Descrição</label><textarea id="f-dsc" class="fi" placeholder="Descrição do projeto...">${p.descricao||''}</textarea></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+    <div class="fg"><label class="fl">Descrição</label><textarea id="f-dsc" class="fi" placeholder="Descrição...">${p.descricao||''}</textarea></div>
+    <div class="gcols2">
       <div class="fg"><label class="fl">Cliente</label><select id="f-cli" class="fi"><option value="">—</option>${clis.map(c=>`<option value="${c.id}" ${p.clienteId===c.id?'selected':''}>${c.nome}</option>`).join('')}</select></div>
       <div class="fg"><label class="fl">Responsável</label><select id="f-rsp" class="fi">${cols.map(c=>`<option ${p.responsavel===c.nome?'selected':''}>${c.nome}</option>`).join('')}</select></div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px">
+    <div class="gcols3">
       <div class="fg"><label class="fl">Status</label><select id="f-st" class="fi">${['Briefing','Em andamento','Pausado','Concluído','Cancelado'].map(s=>`<option ${p.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
       <div class="fg"><label class="fl">Início</label><input id="f-ini" class="fi" type="date" value="${p.dataInicio||''}"></div>
       <div class="fg"><label class="fl">Prazo</label><input id="f-fim" class="fi" type="date" value="${p.dataFim||''}"></div>
     </div>
-    ${isAdm()?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+    ${isAdm()?`<div class="gcols2">
       <div class="fg"><label class="fl">Orçamento (R$)</label><input id="f-orc" class="fi" type="number" value="${p.orcamento||0}"></div>
       <div class="fg"><label class="fl">Progresso (%)</label><input id="f-prg" class="fi" type="number" min="0" max="100" value="${p.progresso||0}"></div>
     </div>`:''}`;
   document.getElementById('m-footer').innerHTML=`<button class="btn btn-secondary" onclick="closeM()">Cancelar</button><button class="btn btn-primary" onclick="saveProj('${p.id||''}')">💾 Salvar</button>`;
 }
-
 function saveProj(eid){
   const nm=document.getElementById('f-nm').value.trim(); if(!nm){alert('Nome obrigatório');return;}
   const ps=DB.get('projetos')||[];
   const data={nome:nm,descricao:document.getElementById('f-dsc').value,clienteId:document.getElementById('f-cli').value,responsavel:document.getElementById('f-rsp').value,status:document.getElementById('f-st').value,dataInicio:document.getElementById('f-ini').value,dataFim:document.getElementById('f-fim').value,orcamento:isAdm()?parseInt(document.getElementById('f-orc')?.value||0):0,progresso:isAdm()?parseInt(document.getElementById('f-prg')?.value||0):(eid?(ps.find(p=>p.id===eid)?.progresso||0):0)};
   if(eid){const i=ps.findIndex(p=>p.id===eid);if(i>=0)ps[i]={...ps[i],...data};}
-  else ps.push({id:DB.uid(),...data,equipe:[]});
+  else ps.push({id:DB.uid(),...data});
   DB.set('projetos',ps); closeM(); renderProj(); toast(eid?'Projeto atualizado!':'Projeto criado!');
 }
 
@@ -1402,18 +1283,17 @@ function showEvForm(e){
   document.getElementById('m-title').textContent='Novo Evento';
   document.getElementById('m-body').innerHTML=`
     <div class="fg"><label class="fl">Título *</label><input id="f-tit" class="fi" placeholder="Título do evento" value="${e.titulo||''}"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
-      <div class="fg"><label class="fl">Tipo</label><select id="f-tp" class="fi">${tipos.map(t=>`<option ${e.tipo===t?'selected':''}>${t}</option>`).join('')}</select></div>
+    <div class="gcols2">
+      <div class="fg"><label class="fl">Tipo</label><select id="f-tp" class="fi">${tipos.map(t=>`<option>${t}</option>`).join('')}</select></div>
       <div class="fg"><label class="fl">Cliente</label><select id="f-cli" class="fi"><option value="">Interno</option>${clis.map(c=>`<option value="${c.id}">${c.nome}</option>`).join('')}</select></div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+    <div class="gcols2">
       <div class="fg"><label class="fl">Data *</label><input id="f-dt" class="fi" type="date" value="${e.data||today}"></div>
       <div class="fg"><label class="fl">Hora</label><input id="f-hr" class="fi" type="time" value="${e.hora||'09:00'}"></div>
     </div>
-    <div class="fg"><label class="fl">Responsável</label><select id="f-rsp" class="fi">${cols.map(c=>`<option ${e.responsavel===c.nome?'selected':''}>${c.nome}</option>`).join('')}</select></div>`;
+    <div class="fg"><label class="fl">Responsável</label><select id="f-rsp" class="fi">${cols.map(c=>`<option>${c.nome}</option>`).join('')}</select></div>`;
   document.getElementById('m-footer').innerHTML=`<button class="btn btn-secondary" onclick="closeM()">Cancelar</button><button class="btn btn-primary" onclick="saveEv()">💾 Salvar</button>`;
 }
-
 function saveEv(){
   const tit=document.getElementById('f-tit').value.trim(), dt=document.getElementById('f-dt').value;
   if(!tit||!dt){alert('Título e data obrigatórios');return;}
@@ -1426,41 +1306,39 @@ function saveEv(){
 function showColForm(c,mode){
   document.getElementById('m-title').textContent=mode==='novo'?'Novo Colaborador':'Editar Colaborador';
   document.getElementById('m-body').innerHTML=`
-    <div class="fg"><label class="fl">Nome completo *</label><input id="f-nm" class="fi" placeholder="Nome do colaborador" value="${c.nome||''}"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+    <div class="fg"><label class="fl">Nome completo *</label><input id="f-nm" class="fi" placeholder="Nome" value="${c.nome||''}"></div>
+    <div class="gcols2">
       <div class="fg"><label class="fl">Cargo</label><input id="f-cg" class="fi" placeholder="Ex: Social Media" value="${c.cargo||''}"></div>
       <div class="fg"><label class="fl">Departamento</label><input id="f-dp" class="fi" placeholder="Ex: Conteúdo" value="${c.departamento||''}"></div>
     </div>
     <div class="fg"><label class="fl">Email</label><input id="f-em" class="fi" type="email" placeholder="email@coeso.com.br" value="${c.email||''}"></div>`;
   document.getElementById('m-footer').innerHTML=`<button class="btn btn-secondary" onclick="closeM()">Cancelar</button><button class="btn btn-primary" onclick="saveCol('${c.id||''}')">💾 Salvar</button>`;
 }
-
 function saveCol(eid){
   const nm=document.getElementById('f-nm').value.trim(); if(!nm){alert('Nome obrigatório');return;}
   const cols=DB.get('colaboradores')||[];
   const data={nome:nm,cargo:document.getElementById('f-cg').value,departamento:document.getElementById('f-dp').value,email:document.getElementById('f-em').value,cor:acColor(nm),horas:0};
   if(eid){const i=cols.findIndex(c=>c.id===eid);if(i>=0)cols[i]={...cols[i],...data};}
   else cols.push({id:DB.uid(),...data});
-  DB.set('colaboradores',cols); closeM(); renderEq(); toast(eid?'Colaborador atualizado!':'Colaborador adicionado!');
+  DB.set('colaboradores',cols); closeM(); renderEq(); toast(eid?'Colaborador atualizado!':'Adicionado!');
 }
 
 function showLancForm(l){
   const clis=DB.get('clientes')||[], today=new Date().toISOString().split('T')[0];
   document.getElementById('m-title').textContent='Novo Lançamento';
   document.getElementById('m-body').innerHTML=`
-    <div class="fg"><label class="fl">Descrição *</label><input id="f-dsc" class="fi" placeholder="Descrição do lançamento" value="${l.descricao||''}"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+    <div class="fg"><label class="fl">Descrição *</label><input id="f-dsc" class="fi" placeholder="Descrição" value="${l.descricao||''}"></div>
+    <div class="gcols2">
       <div class="fg"><label class="fl">Tipo</label><select id="f-tp" class="fi"><option>Receita</option><option>Despesa</option></select></div>
       <div class="fg"><label class="fl">Categoria</label><select id="f-cat" class="fi">${['Mensalidade','Projeto Extra','Operacional','Pessoal','Marketing','Outros'].map(c=>`<option>${c}</option>`).join('')}</select></div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+    <div class="gcols2">
       <div class="fg"><label class="fl">Valor (R$) *</label><input id="f-val" class="fi" type="number" placeholder="0,00"></div>
       <div class="fg"><label class="fl">Data *</label><input id="f-dt" class="fi" type="date" value="${today}"></div>
     </div>
     <div class="fg"><label class="fl">Cliente (opcional)</label><select id="f-cli" class="fi"><option value="">Interno</option>${clis.map(c=>`<option value="${c.id}">${c.nome}</option>`).join('')}</select></div>`;
   document.getElementById('m-footer').innerHTML=`<button class="btn btn-secondary" onclick="closeM()">Cancelar</button><button class="btn btn-primary" onclick="saveLanc()">💾 Salvar</button>`;
 }
-
 function saveLanc(){
   const dsc=document.getElementById('f-dsc').value.trim(), val=parseFloat(document.getElementById('f-val').value), dt=document.getElementById('f-dt').value;
   if(!dsc||!val||!dt){alert('Preencha os campos obrigatórios');return;}
@@ -1468,11 +1346,6 @@ function saveLanc(){
   ls.push({id:DB.uid(),descricao:dsc,tipo:document.getElementById('f-tp').value,categoria:document.getElementById('f-cat').value,valor:val,data:dt,clienteId:document.getElementById('f-cli').value});
   DB.set('lancamentos',ls); closeM(); renderFin(); toast('Lançamento criado!');
 }
-
-// ============================================================
-// GLOBAL SEARCH (simples)
-// ============================================================
-function gSearch(q){ /* pode expandir */ }
 
 // ============================================================
 // BOOT
