@@ -4474,10 +4474,10 @@ function renderChartFluxo() {
     },
     options: {
       responsive:true, maintainAspectRatio:false,
-      plugins:{ legend:{ labels:{color:'#8b8fa8',font:{size:11}} } },
+      plugins:{ legend:{ labels:{color:'#64748B',font:{size:11}} } },
       scales:{
-        x:{ticks:{color:'#5a5e7a'},grid:{color:'#2e3147'}},
-        y:{ticks:{color:'#5a5e7a', callback: v=>'R$'+v.toLocaleString('pt-BR')},grid:{color:'#2e3147'}}
+        x:{ticks:{color:'#64748B'},grid:{color:'#F1F5F9'}},
+        y:{ticks:{color:'#64748B', callback: v=>'R$'+v.toLocaleString('pt-BR')},grid:{color:'#F1F5F9'}}
       }
     }
   });
@@ -6502,7 +6502,7 @@ function renderIntelExec() {
         { label:'Receita', data:meses.map(receitaDoMes), backgroundColor:'rgba(174,232,245,0.8)', borderRadius:5 },
         { label:'Custo est.', data:meses.map(m=>{ const r=ativos.map(c=>calcRentabilidade(c)); return r.reduce((s,x)=>s+x.custo,0); }), backgroundColor:'rgba(255,90,114,0.5)', borderRadius:5 },
       ]},
-      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{labels:{color:'#8b8fa8',font:{size:11}}}}, scales:{x:{ticks:{color:'#5a5e7a'},grid:{color:'#2e3147'}},y:{ticks:{color:'#5a5e7a'},grid:{color:'#2e3147'}}} }
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{labels:{color:'#64748B',font:{size:11}}}}, scales:{x:{ticks:{color:'#64748B'},grid:{color:'#F1F5F9'}},y:{ticks:{color:'#64748B'},grid:{color:'#F1F5F9'}}} }
     });
   },80);
 }
