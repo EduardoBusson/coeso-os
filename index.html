@@ -7750,7 +7750,8 @@ function renderInicio() {
   const isKaianIgnored = isKaian; // mantém var sem erro
 }
 
-  // ── KPI strip (admin only) ───────────────────────────────
+  // ── KPI strip (admin only) [LEGADO — mantido para compatibilidade] ───────────────────────────────
+  if (false) { // desativado — renderInicio novo já faz tudo
   const kpiStrip = document.getElementById('inicio-kpi-strip');
   if (kpiStrip) {
     if (modo === 'admin') {
