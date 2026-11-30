@@ -702,12 +702,64 @@ function renderDash(){
     </div>
   </div>`;
 
+  // Pauta da equipe
+  const cols2=DB.get('colaboradores')||[];
+  const pautaCard=`
+  <div class="card" style="margin-bottom:0">
+    <div class="ch" style="margin-bottom:14px">
+      <div>
+        <div class="ct" style="color:var(--accent)">Pauta da Equipe</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:1px">Tarefas pendentes por colaborador</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="goTo('tarefas')">Ver todas →</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(${cols2.length},1fr);gap:12px;padding:0 20px 18px;overflow-x:auto">
+      ${cols2.map(col=>{
+        const mine=tars.filter(t=>t.responsavel===col.nome&&t.status!=='FEITO').sort((a,b)=>{
+          const ap=isAtr(a)?-1:({Alta:0,Média:1,Baixa:2}[a.prioridade]??3);
+          const bp=isAtr(b)?-1:({Alta:0,Média:1,Baixa:2}[b.prioridade]??3);
+          return ap-bp;
+        });
+        const fazendo=mine.filter(t=>t.status==='FAZENDO').length;
+        const aFazer=mine.filter(t=>t.status==='A FAZER').length;
+        const refazer=mine.filter(t=>t.status==='REFAZER').length;
+        return `<div style="min-width:200px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:10px;border-bottom:2px solid ${col.cor}22">
+            <div class="av av-sm" style="background:${col.cor}">${col.nome[0]}</div>
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--text)">${col.nome.split(' ')[0]}</div>
+              <div style="font-size:10px;color:var(--text3)">${col.cargo}</div>
+            </div>
+            <div style="margin-left:auto;display:flex;gap:4px">
+              ${fazendo>0?`<span style="background:var(--accent-lt);color:var(--accent);font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px">${fazendo} fazendo</span>`:''}
+              ${refazer>0?`<span style="background:var(--red-lt);color:var(--red);font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px">${refazer} refazer</span>`:''}
+            </div>
+          </div>
+          ${mine.slice(0,4).map(t=>{
+            const cl=getCli(t.clienteId), at=isAtr(t);
+            const bord={'FAZENDO':col.cor,'REFAZER':'var(--red)','A FAZER':'var(--border)'}[t.status]||'var(--border)';
+            return `<div onclick="openTD('${t.id}')" style="border:1px solid var(--border);border-left:3px solid ${bord};border-radius:8px;padding:8px 10px;margin-bottom:7px;cursor:pointer;background:var(--surface);transition:box-shadow .1s" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow='none'">
+              <div style="font-size:12px;font-weight:600;color:${at?'var(--red)':'var(--text)'};margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${at?'⚠️ ':''}${t.titulo}</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:4px">
+                <span style="font-size:10px;color:var(--text3)">${cl?.nome||'—'}</span>
+                <span style="font-size:10px;color:${at?'var(--red)':'var(--text3)'}">${fdate(t.prazo)}</span>
+              </div>
+            </div>`;
+          }).join('')}
+          ${mine.length===0?`<div style="text-align:center;padding:16px 0;font-size:12px;color:var(--text3)">✅ Tudo em dia!</div>`:''}
+          ${mine.length>4?`<div style="text-align:center;padding:4px 0;font-size:11px;color:var(--accent);cursor:pointer" onclick="goTo('tarefas')">+${mine.length-4} mais</div>`:''}
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+
   document.getElementById('dash-c').innerHTML=`
     ${accRow}
     <div class="g2 mb16">
       <div class="g2" style="gap:16px">${projCard}${jobsCard}</div>
       <div class="g2" style="gap:16px">${propCard}${evCard}</div>
-    </div>`;
+    </div>
+    ${pautaCard}`;
 }
 
 // ============================================================
