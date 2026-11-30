@@ -1149,7 +1149,7 @@ function renderRel(){
       <div class="kpi k-orange"><div class="kpi-label">Proj. Ativos</div><div class="kpi-val">${projs.filter(p=>p.status==='Em andamento').length}</div><div class="kpi-sub">de ${projs.length} total</div><div class="kpi-ic">📁</div></div>
     </div>
     <div class="g2" style="margin-bottom:20px">
-      <div class="card" style="padding:20px"><div class="ct" style="margin-bottom:16px">Status das Tarefas</div><canvas id="ch-st" height="210"></canvas></div>
+      <div class="card" style="padding:20px"><div class="ct" style="margin-bottom:16px">Status das Tarefas</div><div style="position:relative;height:220px"><canvas id="ch-st"></canvas></div></div>
       <div class="card">
         <div class="ch"><div class="ct">Produtividade por Colaborador</div></div>
         <div style="padding:0 20px 14px">
