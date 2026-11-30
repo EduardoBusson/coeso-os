@@ -3416,8 +3416,8 @@ function renderCalendarioKaian() {
   for (let dia = 1; dia <= diasNoMes; dia++) {
     const temGrav = porDia[dia] && porDia[dia].length > 0;
     const isHoje = dia === diaHoje;
-    const bgColor = temGrav ? 'rgba(125,216,240,0.15)' : isHoje ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.02)';
-    const borderColor = temGrav ? 'rgba(125,216,240,0.5)' : isHoje ? 'rgba(255,255,255,0.2)' : 'var(--border)';
+    const bgColor = temGrav ? 'rgba(37,99,235,0.08)' : isHoje ? 'rgba(37,99,235,0.04)' : '#FFFFFF';
+    const borderColor = temGrav ? 'rgba(37,99,235,0.4)' : isHoje ? '#2563EB' : 'var(--border)';
     const diaColor = temGrav ? 'var(--accent)' : isHoje ? 'var(--text)' : 'var(--text2)';
     const gravNomes = temGrav ? porDia[dia].map(g=>`<div style="font-size:9px;color:var(--text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">${g.cli.split(' ')[0]}</div>`).join('') : '';
     const onclick = temGrav ? `onclick="irParaKaian('grav')"` : '';
@@ -4526,10 +4526,10 @@ function renderChartReceitaCliente() {
       },
       scales: {
         x: {
-          ticks: { color:'#5a5e7a', callback: v => 'R$'+Number(v).toLocaleString('pt-BR') },
-          grid: { color:'#2e3147' }
+          ticks: { color:'#64748B', callback: v => 'R$'+Number(v).toLocaleString('pt-BR') },
+          grid: { color:'#F1F5F9' }
         },
-        y: { ticks: { color:'#8b8fa8' }, grid: { display:false } }
+        y: { ticks: { color:'#64748B' }, grid: { display:false } }
       }
     }
   });
@@ -8028,14 +8028,14 @@ function renderInicio() {
           }},
           scales: {
             x: {
-              grid: { color: 'rgba(255,255,255,0.05)' },
-              ticks: { color: '#8b8fa8', stepSize: 1, precision: 0 },
-              border: { color: 'rgba(255,255,255,0.08)' }
+              grid: { color: '#F1F5F9' },
+              ticks: { color: '#64748B', stepSize: 1, precision: 0 },
+              border: { color: '#E2E8F0' }
             },
             y: {
               grid: { display: false },
-              ticks: { color: '#c4c9d8', font: { size: 12 } },
-              border: { color: 'rgba(255,255,255,0.08)' }
+              ticks: { color: '#64748B', font: { size: 12 } },
+              border: { color: '#E2E8F0' }
             }
           }
         }
