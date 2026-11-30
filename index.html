@@ -7528,10 +7528,227 @@ function getUsuarioAtual() {
 }
 
 function renderInicio() {
-  const perfil = getPerfil();
-  const sess   = JSON.parse(sessionStorage.getItem('coeso_login')||'{}');
-  const modo   = sess.modo || 'admin';
+  const root = document.getElementById('inicio-root');
+  if (!root) return;
+
+  const sess    = JSON.parse(sessionStorage.getItem('coeso_login')||'{}');
+  const modo    = sess.modo || 'admin';
+  const isAdmin = modo === 'admin';
+  const perfil  = getPerfil();
+  const nome    = (perfil.nome||'').split(' ')[0];
   const isKaian = sess.user === 'kaian';
+
+  // ── Dados ──────────────────────────────────────────────────
+  const ativos    = (clientes||[]).filter(c=>c.status==='Ativo');
+  const mesAtual  = new Date().toISOString().slice(0,7);
+  const mrr       = ativos.reduce((s,c)=>s+Number(c.valor||0),0);
+  const extrasVal = (jobsExtras||[]).filter(j=>j.mes===mesAtual).reduce((s,j)=>s+Number(j.valor||0),0);
+  const demAbertas= (demandas||[]).filter(d=>d.status&&d.status!=='Concluído');
+  const demAtras  = demAbertas.filter(d=>d.prazo&&new Date(d.prazo+'T00:00:00')<new Date());
+  const fmtBRL    = n=>'R$ '+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});
+
+  // ── Greeting ───────────────────────────────────────────────
+  const hora     = new Date().getHours();
+  const saudacao = hora<12?'Bom dia':hora<18?'Boa tarde':'Boa noite';
+  const mesesPt  = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const diasSem  = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+  const now      = new Date();
+
+  // ── Helpers visuais ────────────────────────────────────────
+  const badge = (txt,bg,cor)=>`<span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;background:${bg};color:${cor};white-space:nowrap">${txt}</span>`;
+  const priorBadge = p=>{
+    const m={Alta:['#FEE2E2','#DC2626'],Media:['#FEF3C7','#D97706'],Normal:['#DBEAFE','#2563EB'],Baixa:['#F1F5F9','#64748B']};
+    const [bg,c]=(m[p]||m.Normal); return badge(p||'Normal',bg,c);
+  };
+  const statusBadge = s=>{
+    const m={'Em andamento':['#D1FAE5','#059669'],'Briefing':['#EFF6FF','#2563EB'],'Em revisão':['#FEF3C7','#D97706'],'Aguardando aprovação':['#FEE2E2','#DC2626'],'Concluído':['#F0FDF4','#16A34A']};
+    const [bg,c]=(m[s]||['#F1F5F9','#64748B']); return badge(s,bg,c);
+  };
+  const card=(content,extra='')=>`<div style="background:#fff;border-radius:14px;border:1px solid #E2E8F0;padding:22px;${extra}">${content}</div>`;
+  const secLabel=t=>`<div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#94A3B8;margin-bottom:14px">${t}</div>`;
+
+  // ── Monta HTML ─────────────────────────────────────────────
+  let html = `
+  <div style="max-width:1180px;margin:0 auto">
+
+  <!-- HEADER -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px">
+    <div>
+      <div style="font-size:26px;font-weight:800;color:#0F172A;letter-spacing:-.5px">${saudacao}, ${nome}!</div>
+      <div style="font-size:13px;color:#64748B;margin-top:4px">${diasSem[now.getDay()]}, ${now.getDate()} de ${mesesPt[now.getMonth()]} de ${now.getFullYear()} · Agência Coeso</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button onclick="goTo('demandas')" style="background:#2563EB;color:#fff;border:none;border-radius:9px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px #2563EB44">+ Nova demanda</button>
+      ${isAdmin?`<button onclick="goTo('financeiro')" style="background:#EFF6FF;color:#2563EB;border:1.5px solid #BFDBFE;border-radius:9px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer">Financeiro →</button>`:''}
+    </div>
+  </div>
+
+  <!-- KPI STRIP (admin only) -->
+  ${isAdmin?`
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px">
+    <div onclick="goTo('financeiro')" style="background:#fff;border-radius:14px;border:1px solid #E2E8F0;padding:20px 22px;cursor:pointer;transition:border-color .15s" onmouseover="this.style.borderColor='#2563EB'" onmouseout="this.style.borderColor='#E2E8F0'">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#94A3B8;margin-bottom:8px">MRR</div>
+      <div style="font-size:28px;font-weight:900;color:#059669;letter-spacing:-.5px">${fmtBRL(mrr)}</div>
+      <div style="font-size:12px;color:#94A3B8;margin-top:5px">recorrente mensal</div>
+    </div>
+    <div onclick="goTo('financeiro')" style="background:#fff;border-radius:14px;border:1px solid #E2E8F0;padding:20px 22px;cursor:pointer;transition:border-color .15s" onmouseover="this.style.borderColor='#2563EB'" onmouseout="this.style.borderColor='#E2E8F0'">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#94A3B8;margin-bottom:8px">Faturamento do mês</div>
+      <div style="font-size:28px;font-weight:900;color:#2563EB;letter-spacing:-.5px">${fmtBRL(mrr+extrasVal)}</div>
+      <div style="font-size:12px;color:#94A3B8;margin-top:5px">MRR + extras</div>
+    </div>
+    <div onclick="goTo('clientes')" style="background:#fff;border-radius:14px;border:1px solid #E2E8F0;padding:20px 22px;cursor:pointer;transition:border-color .15s" onmouseover="this.style.borderColor='#2563EB'" onmouseout="this.style.borderColor='#E2E8F0'">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#94A3B8;margin-bottom:8px">Clientes ativos</div>
+      <div style="font-size:28px;font-weight:900;color:#0F172A;letter-spacing:-.5px">${ativos.length}</div>
+      <div style="font-size:12px;color:#94A3B8;margin-top:5px">carteira ativa</div>
+    </div>
+    <div onclick="goTo('demandas')" style="background:#fff;border-radius:14px;border:1px solid ${demAtras.length>0?'#EF4444':'#E2E8F0'};padding:20px 22px;cursor:pointer;transition:border-color .15s;${demAtras.length>0?'background:#FFF8F8':''}" onmouseover="this.style.borderColor='#2563EB'" onmouseout="this.style.borderColor='${demAtras.length>0?'#EF4444':'#E2E8F0'}'">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#94A3B8;margin-bottom:8px">Demandas abertas</div>
+      <div style="font-size:28px;font-weight:900;color:${demAtras.length>0?'#EF4444':'#0F172A'};letter-spacing:-.5px">${demAbertas.length}</div>
+      <div style="font-size:12px;color:${demAtras.length>0?'#EF4444':'#94A3B8'};margin-top:5px">${demAtras.length>0?`⚠ ${demAtras.length} atrasada${demAtras.length>1?'s':''}`:' em aberto'}</div>
+    </div>
+  </div>`:''}
+
+  <!-- MAIN GRID -->
+  <div style="display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start">
+
+    <!-- ESQUERDA -->
+    <div>
+
+      <!-- Ações pendentes -->
+      <div style="background:#fff;border-radius:14px;border:1px solid #E2E8F0;padding:22px;margin-bottom:20px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+          <div style="font-size:15px;font-weight:800;color:#0F172A">Ações pendentes
+            <span style="background:#EFF6FF;color:#2563EB;font-size:12px;font-weight:700;padding:3px 11px;border-radius:20px;margin-left:8px">${demAbertas.length}</span>
+          </div>
+          <button onclick="goTo('demandas')" style="background:transparent;border:none;color:#2563EB;font-size:12px;font-weight:700;cursor:pointer;padding:0">Ver todas →</button>
+        </div>
+        ${(()=>{
+          const top=[...demAbertas].sort((a,b)=>{const o={Alta:0,Media:1,Normal:2,Baixa:3};return(o[a.prioridade]||2)-(o[b.prioridade]||2);}).slice(0,8);
+          if(!top.length) return `<div style="text-align:center;padding:36px 0;color:#94A3B8;font-size:14px">✓ Nenhuma demanda em aberto</div>`;
+          return top.map(d=>{
+            const cli=(d.cliente?(clientes||[]).find(c=>c.id===d.cliente)?.nome||d.clienteExterno||'':d.clienteExterno||'');
+            const atras=d.prazo&&new Date(d.prazo+'T00:00:00')<new Date();
+            return `<div onclick="goTo('demandas')" style="display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:9px;cursor:pointer;transition:background .12s;border-bottom:1px solid #F8FAFC" onmouseover="this.style.background='#F8FAFC'" onmouseout="this.style.background='transparent'">
+              <div style="flex:1;min-width:0">
+                <div style="font-size:13px;font-weight:600;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${d.titulo}</div>
+                <div style="font-size:11px;color:#94A3B8;margin-top:3px">${cli||'—'}${d.prazo?` · `+(atras?`<span style="color:#EF4444;font-weight:700">Atrasado</span>`:`prazo ${d.prazo}`):''}</div>
+              </div>
+              <div style="display:flex;gap:5px;flex-shrink:0">${priorBadge(d.prioridade)} ${statusBadge(d.status)}</div>
+            </div>`;
+          }).join('');
+        })()}
+      </div>
+
+      <!-- Gráfico faturamento (admin only) -->
+      ${isAdmin?`<div style="background:#fff;border-radius:14px;border:1px solid #E2E8F0;padding:22px;margin-bottom:20px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+          <div style="font-size:15px;font-weight:800;color:#0F172A">Faturamento mensal</div>
+          <span style="font-size:11px;color:#94A3B8">últimos 6 meses · somente admin</span>
+        </div>
+        <div style="font-size:12px;color:#94A3B8;margin-bottom:18px">MRR (linha) + extras do mês (barras)</div>
+        <canvas id="inicio-fat-chart" style="max-height:200px"></canvas>
+      </div>`:''}
+
+    </div><!-- /ESQUERDA -->
+
+    <!-- DIREITA -->
+    <div>
+
+      <!-- Clientes ativos -->
+      <div style="background:#fff;border-radius:14px;border:1px solid #E2E8F0;padding:22px;margin-bottom:20px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+          <div style="font-size:15px;font-weight:800;color:#0F172A">Clientes ativos
+            <span style="background:#EFF6FF;color:#2563EB;font-size:12px;font-weight:700;padding:3px 11px;border-radius:20px;margin-left:8px">${ativos.length}</span>
+          </div>
+          <button onclick="goTo('clientes')" style="background:transparent;border:none;color:#2563EB;font-size:12px;font-weight:700;cursor:pointer;padding:0">Ver todos →</button>
+        </div>
+        ${ativos.length===0?`<div style="text-align:center;padding:24px 0;color:#94A3B8;font-size:13px">Nenhum cliente ativo</div>`:
+          ativos.slice(0,8).map(c=>`
+          <div style="display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid #F8FAFC">
+            <div style="width:34px;height:34px;border-radius:9px;background:#EFF6FF;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#2563EB;flex-shrink:0">${(c.nome||'?')[0].toUpperCase()}</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:600;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.nome||'—'}</div>
+              ${isAdmin?`<div style="font-size:11px;color:#94A3B8">${fmtBRL(c.valor||0)}/mês</div>`:''}
+            </div>
+            ${badge('Ativo','#D1FAE5','#059669')}
+          </div>`).join('')}
+      </div>
+
+      <!-- Próximos eventos -->
+      <div style="background:#fff;border-radius:14px;border:1px solid #E2E8F0;padding:22px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+          <div style="font-size:15px;font-weight:800;color:#0F172A">Próximos eventos</div>
+          <button onclick="goTo('agenda')" style="background:transparent;border:none;color:#2563EB;font-size:12px;font-weight:700;cursor:pointer;padding:0">Agenda →</button>
+        </div>
+        ${(()=>{
+          const hoje2=new Date(); hoje2.setHours(0,0,0,0);
+          const prox=(eventos||[]).filter(ev=>ev.data&&new Date(ev.data+'T00:00:00')>=hoje2).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,6);
+          const diaSemC=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+          const tipoCor2={'Reunião':'#2563EB','Entrega':'#10B981','Apresentação':'#F59E0B','Call':'#8B5CF6','Evento':'#EF4444','Outro':'#64748B'};
+          if(!prox.length) return `<div style="text-align:center;padding:24px 0;color:#94A3B8;font-size:13px">Sem eventos próximos</div>`;
+          return prox.map(ev=>{
+            const d=new Date(ev.data+'T00:00:00');
+            const isH=d.getDate()===hoje2.getDate()&&d.getMonth()===hoje2.getMonth();
+            const dLabel=isH?'<strong style="color:#2563EB">Hoje</strong>':`${diaSemC[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}`;
+            const cor=tipoCor2[ev.tipo]||'#64748B';
+            return `<div onclick="editarEvento(${ev.id})" style="display:flex;gap:11px;padding:10px 0;border-bottom:1px solid #F8FAFC;cursor:pointer">
+              <div style="width:3px;border-radius:4px;background:${cor};flex-shrink:0;align-self:stretch;min-height:36px"></div>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:13px;font-weight:600;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${ev.titulo||ev.nome||'Evento'}</div>
+                <div style="font-size:11px;color:#94A3B8;margin-top:3px">${ev.cliente?ev.cliente+' · ':''}${ev.hora?ev.hora+' · ':''}${dLabel}</div>
+              </div>
+            </div>`;
+          }).join('');
+        })()}
+      </div>
+
+    </div><!-- /DIREITA -->
+  </div><!-- /MAIN GRID -->
+  </div><!-- /max-width -->`;
+
+  root.innerHTML = html;
+
+  // ── Gráfico faturamento (admin only) ──────────────────────
+  if (isAdmin) {
+    setTimeout(() => {
+      const ctx = document.getElementById('inicio-fat-chart');
+      if (!ctx) return;
+      if (ctx._chart) { try { ctx._chart.destroy(); } catch(e){} }
+      const months = [];
+      for (let i=5;i>=0;i--) {
+        const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()-i);
+        const key=d.toISOString().slice(0,7);
+        const lbl=d.toLocaleDateString('pt-BR',{month:'short',year:'2-digit'});
+        const ext=(jobsExtras||[]).filter(j=>j.mes===key).reduce((s,j)=>s+Number(j.valor||0),0);
+        months.push({lbl,ext});
+      }
+      ctx._chart = new Chart(ctx, {
+        type:'bar',
+        data:{
+          labels: months.map(m=>m.lbl),
+          datasets:[
+            { label:'MRR', data:months.map(()=>mrr), type:'line', borderColor:'#2563EB', backgroundColor:'#BFDBFE55', borderWidth:2, pointBackgroundColor:'#2563EB', pointRadius:4, tension:.35, fill:true, order:1 },
+            { label:'Extras', data:months.map(m=>m.ext), backgroundColor:'#34D39988', borderColor:'#10B981', borderRadius:7, borderWidth:0, order:2 }
+          ]
+        },
+        options:{
+          responsive:true,
+          plugins:{
+            legend:{ labels:{ color:'#64748B', font:{size:11}, usePointStyle:true } },
+            tooltip:{ callbacks:{ label:c=>` ${fmtBRL(c.parsed.y)}` } }
+          },
+          scales:{
+            x:{ grid:{color:'#F1F5F9'}, ticks:{color:'#94A3B8',font:{size:11}}, border:{color:'#E2E8F0'} },
+            y:{ grid:{color:'#F1F5F9'}, ticks:{color:'#94A3B8',font:{size:11},callback:v=>'R$'+v.toLocaleString('pt-BR')}, border:{color:'#E2E8F0'} }
+          }
+        }
+      });
+    }, 80);
+  }
+
+  /* ── fim renderInicio (legado) ── */
+  const isKaianIgnored = isKaian; // mantém var sem erro
+}
 
   // ── KPI strip (admin only) ───────────────────────────────
   const kpiStrip = document.getElementById('inicio-kpi-strip');
