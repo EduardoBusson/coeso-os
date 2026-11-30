@@ -10,72 +10,73 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
 <style>
   :root {
-    --bg: #0a1520;
-    --surface: #112030;
-    --surface2: #17293b;
-    --border: #1e3448;
-    --accent: #aee8f5;
-    --accent-dark: #1a2d3d;
-    --accent2: #7dd8f0;
-    --accent3: #43e97b;
-    --accent4: #f7c948;
-    --text: #e8f4f8;
-    --text2: #7aa3b8;
-    --text3: #426070;
-    --red: #ff5a72;
-    --green: #3dd68c;
-    --yellow: #f7c948;
-    --blue: #7dd8f0;
-    --purple: #b06aff;
-    --navy: #1a2d3d;
-    --radius: 12px;
-    --radius-sm: 8px;
+    --bg:          #0f1117;
+    --surface:     #181c24;
+    --surface2:    #1f2430;
+    --border:      #252b38;
+    --border2:     #1c2130;
+    --accent:      #60a5fa;
+    --accent-dark: #1e3a5f;
+    --accent2:     #93c5fd;
+    --accent3:     #34d399;
+    --accent4:     #fbbf24;
+    --text:        #f0f4f8;
+    --text2:       #8892a4;
+    --text3:       #4a5568;
+    --red:         #f87171;
+    --green:       #34d399;
+    --yellow:      #fbbf24;
+    --blue:        #60a5fa;
+    --purple:      #a78bfa;
+    --navy:        #0f1117;
+    --radius:      10px;
+    --radius-sm:   7px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
   body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); display: flex; height: 100vh; overflow: hidden; font-size: 14px; }
 
   /* SIDEBAR */
-  .sidebar { width: 220px; min-width: 220px; background: #0d1e2e; border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 20px 12px; gap: 4px; overflow-y: auto; }
-  .logo { display: flex; align-items: center; gap: 10px; padding: 8px 12px 20px; position: relative; cursor: pointer; }
+  .sidebar { width: 216px; min-width: 216px; background: var(--bg); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 16px 10px; gap: 2px; overflow-y: auto; }
+  .logo { display: flex; align-items: center; gap: 10px; padding: 8px 10px 18px; position: relative; cursor: pointer; }
   .logo:hover .logo-edit-btn { opacity: 1; }
   .logo-edit-btn { position: absolute; top: 4px; right: 4px; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; color: var(--text2); font-size: 11px; padding: 2px 6px; cursor: pointer; opacity: 0; transition: opacity 0.15s; }
-  .logo-icon { background: var(--accent); border-radius: 10px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
-  .logo-icon svg { width: 22px; height: 22px; }
+  .logo-icon { background: var(--accent); border-radius: 9px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+  .logo-icon svg { width: 20px; height: 20px; }
   .logo-icon img { width: 100%; height: 100%; object-fit: cover; }
   .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
-  .logo-name { font-size: 17px; font-weight: 800; color: var(--text); letter-spacing: 0.3px; }
-  .logo-sub { font-size: 9px; color: var(--text3); letter-spacing: 2px; text-transform: uppercase; margin-top: 3px; font-weight: 400; }
-  .nav-section { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; padding: 12px 12px 6px; }
-  .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; cursor: pointer; color: var(--text2); transition: all 0.15s; font-size: 13.5px; }
-  .nav-item:hover { background: var(--surface2); color: var(--text); }
-  #sidebar-user-card:hover { background: var(--navy) !important; }
-  .nav-item.active { background: var(--accent); color: var(--navy); font-weight: 700; border-radius: 8px; }
-  .nav-item .icon { font-size: 16px; width: 20px; text-align: center; }
-  .sidebar-bottom { margin-top: auto; border-top: 1px solid var(--border); padding-top: 16px; }
+  .logo-name { font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: -0.2px; }
+  .logo-sub { font-size: 9px; color: var(--text3); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 3px; font-weight: 400; }
+  .nav-section { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 1.2px; padding: 14px 10px 5px; font-weight: 600; }
+  .nav-item { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 7px; cursor: pointer; color: var(--text2); transition: all 0.12s; font-size: 13px; font-weight: 400; }
+  .nav-item:hover { background: var(--surface); color: var(--text); }
+  #sidebar-user-card:hover { background: var(--surface) !important; }
+  .nav-item.active { background: rgba(96,165,250,.12); color: var(--accent); font-weight: 600; border-radius: 7px; }
+  .nav-item .icon { font-size: 15px; width: 18px; text-align: center; flex-shrink: 0; }
+  .sidebar-bottom { margin-top: auto; border-top: 1px solid var(--border); padding-top: 14px; }
 
   /* MAIN */
   .main { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
   .page { display: none; flex-direction: column; flex: 1; }
-  .page.active { display: flex; animation: pgFadeIn 0.2s ease; }
-  @keyframes pgFadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
-  .page-header { padding: 22px 32px 16px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--border); margin-bottom: 0 !important; }
-  .page-title { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
-  .page-subtitle { color: var(--text2); font-size: 13px; margin-top: 3px; }
-  .page-content { padding: 24px 32px 32px; flex: 1; }
+  .page.active { display: flex; animation: pgFadeIn 0.15s ease; }
+  @keyframes pgFadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+  .page-header { padding: 18px 28px 14px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--border); margin-bottom: 0 !important; }
+  .page-title { font-size: 20px; font-weight: 700; letter-spacing: -0.4px; }
+  .page-subtitle { color: var(--text2); font-size: 12.5px; margin-top: 2px; }
+  .page-content { padding: 22px 28px 28px; flex: 1; }
 
   /* BUTTONS */
-  .btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; border-radius: var(--radius-sm); border: none; cursor: pointer; font-size: 13px; font-weight: 500; transition: all 0.15s; }
-  .btn-primary { background: var(--accent); color: var(--navy); font-weight: 600; }
-  .btn-primary:hover { background: var(--accent2); }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: var(--radius-sm); border: none; cursor: pointer; font-size: 13px; font-weight: 500; transition: all 0.12s; }
+  .btn-primary { background: var(--accent); color: #0a0d14; font-weight: 600; }
+  .btn-primary:hover { filter: brightness(1.1); }
   .btn-ghost { background: transparent; color: var(--text2); border: 1px solid var(--border); }
-  .btn-ghost:hover { background: var(--surface2); color: var(--text); }
-  .btn-sm { padding: 5px 11px; font-size: 12px; }
+  .btn-ghost:hover { background: var(--surface); color: var(--text); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
 
-  /* CARDS */
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
-  .card-title { font-size: 13px; color: var(--text2); margin-bottom: 8px; }
-  .card-value { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
-  .card-delta { font-size: 12px; margin-top: 4px; }
+  /* CARDS — estilo hub/funcionalista */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+  .card-title { font-size: 12px; color: var(--text2); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500; }
+  .card-value { font-size: 28px; font-weight: 700; letter-spacing: -0.8px; color: var(--text); }
+  .card-delta { font-size: 11.5px; margin-top: 5px; }
   .delta-up { color: var(--green); }
   .delta-down { color: var(--red); }
 
@@ -102,17 +103,17 @@
   .avatar { width: 32px; height: 32px; border-radius: 99px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #fff; }
 
   /* KANBAN */
-  .kanban { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px; }
-  .kanban-col { min-width: 264px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; box-shadow: 0 1px 6px rgba(0,0,0,0.07); }
-  .kanban-col-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .kanban-col-title { font-size: 13px; font-weight: 600; }
-  .kanban-count { background: var(--surface2); color: var(--text2); font-size: 11px; padding: 2px 7px; border-radius: 99px; }
-  .kanban-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; cursor: grab; transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s, opacity 0.15s; user-select: none; }
-  .kanban-card:hover { border-color: var(--accent); }
-  .kanban-card.dragging { opacity: 0.4; cursor: grabbing; }
-  .kanban-col.drag-over { background: rgba(174,232,245,0.07); border-color: var(--accent); }
-  .kanban-drop-zone { min-height: 60px; border-radius: var(--radius-sm); }
-  .kanban-card-title { font-size: 13px; font-weight: 500; margin-bottom: 7px; }
+  .kanban { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 8px; }
+  .kanban-col { min-width: 256px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+  .kanban-col-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .kanban-col-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
+  .kanban-count { background: var(--surface2); color: var(--text2); font-size: 10px; padding: 2px 6px; border-radius: 99px; font-weight: 600; }
+  .kanban-card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 11px 13px; margin-bottom: 8px; cursor: grab; transition: border-color 0.15s, box-shadow 0.15s, opacity 0.15s; user-select: none; }
+  .kanban-card:hover { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(96,165,250,.15); }
+  .kanban-card.dragging { opacity: 0.35; cursor: grabbing; }
+  .kanban-col.drag-over { background: rgba(96,165,250,.05); border-color: rgba(96,165,250,.4); }
+  .kanban-drop-zone { min-height: 50px; border-radius: var(--radius-sm); }
+  .kanban-card-title { font-size: 13px; font-weight: 500; margin-bottom: 6px; }
   .kanban-card-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--text2); }
 
   /* PIPELINE */
@@ -312,7 +313,7 @@
 <body>
 
 <!-- ===== TELA DE LOGIN ===== -->
-<div id="login-screen" style="display:none;position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at center, #0d1f33 0%, #060e18 70%);flex-direction:column;align-items:center;justify-content:center">
+<div id="login-screen" style="display:none;position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at center, var(--surface2) 0%, var(--bg) 70%);flex-direction:column;align-items:center;justify-content:center">
   <div style="width:100%;max-width:360px;padding:0 24px">
     <div style="text-align:center;margin-bottom:32px">
       <div style="display:flex;justify-content:center;margin-bottom:14px">
@@ -321,7 +322,7 @@
       <div style="font-size:28px;font-weight:800;color:#fff;letter-spacing:2px">COESO</div>
       <div style="font-size:11px;color:#4a6a8a;letter-spacing:3px;margin-top:2px">COMUNICAÇÃO</div>
     </div>
-    <div style="background:#0d1f33;border:1px solid #1e3448;border-radius:20px;padding:32px 28px;box-shadow:0 24px 64px rgba(0,0,0,0.5)">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px 28px;box-shadow:0 24px 64px rgba(0,0,0,0.5)">
       <div style="font-size:13px;color:#4a6a8a;margin-bottom:22px;text-align:center;letter-spacing:0.5px">Acesso ao sistema</div>
       <div style="margin-bottom:14px">
         <input id="login-user" class="form-input" placeholder="Usuário" autocomplete="username"
@@ -342,7 +343,7 @@
 </div>
 
 <!-- ===== SPLASH PÓS-LOGIN ===== -->
-<div id="splash-boas-vindas" style="display:none;position:fixed;inset:0;z-index:99998;background:radial-gradient(ellipse at center, #0d1f33 0%, #060e18 70%);flex-direction:column;align-items:center;justify-content:center;gap:16px">
+<div id="splash-boas-vindas" style="display:none;position:fixed;inset:0;z-index:99998;background:radial-gradient(ellipse at center, var(--surface2) 0%, var(--bg) 70%);flex-direction:column;align-items:center;justify-content:center;gap:16px">
   <div id="splash-bv-logo" style="opacity:0;transition:opacity 2s ease;display:flex;flex-direction:column;align-items:center;gap:16px">
     <img src="data:image/jpeg;base64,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" style="width:96px;height:96px;border-radius:22px;display:block;" />
     <div style="text-align:center">
@@ -357,7 +358,7 @@
 </div>
 
 <!-- Splash / Loading screen -->
-<div id="fb-loading" style="display:none;position:fixed;inset:0;background:#060e18;z-index:9999;flex-direction:column;align-items:center;justify-content:center;gap:0">
+<div id="fb-loading" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:9999;flex-direction:column;align-items:center;justify-content:center;gap:0">
   <style>
     @keyframes splashArrow { 0%{opacity:0;transform:translateX(-20px)} 60%{opacity:1;transform:translateX(4px)} 100%{opacity:1;transform:translateX(0)} }
     @keyframes splashFade  { 0%{opacity:0;transform:translateY(10px)} 100%{opacity:1;transform:translateY(0)} }
@@ -511,8 +512,11 @@
   <div class="page active" id="page-inicio">
     <div class="page-content" style="max-width:900px;margin:0 auto">
 
+      <!-- Métricas admin (tira de KPIs no topo) -->
+      <div id="inicio-kpi-strip" style="display:none;margin-bottom:20px"></div>
+
       <!-- Greeting -->
-      <div id="inicio-greeting" style="margin-bottom:28px;padding:24px 28px;background:linear-gradient(135deg,var(--navy) 0%,var(--surface2) 100%);border-radius:16px;border:1px solid var(--border)"></div>
+      <div id="inicio-greeting" style="margin-bottom:28px;padding:24px 28px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border)"></div>
 
       <!-- Profile + Stats row -->
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:28px" id="inicio-stats-row"></div>
@@ -571,7 +575,7 @@
     <div style="max-width:820px;margin:0 auto">
 
       <!-- CARD DE PERFIL (sempre visível no topo) -->
-      <div id="kaian-profile-card" style="background:linear-gradient(135deg,#0d2035 0%,#0e2a42 100%);border:1px solid rgba(125,216,240,0.2);border-radius:16px;padding:20px 24px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+      <div id="kaian-profile-card" style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 24px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
         <div style="display:flex;align-items:center;gap:16px">
           <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#6c8cff);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#0a1929;flex-shrink:0">K</div>
           <div>
@@ -1950,7 +1954,7 @@
     </div>
 
     <!-- Preview ao vivo -->
-    <div style="background:#0d1e2e;border-radius:10px;padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:12px">
+    <div style="background:var(--surface2);border-radius:var(--radius-sm);padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:12px">
       <div id="logo-preview-icon" style="width:38px;height:38px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
         <svg viewBox="0 0 100 110" width="22" height="22"><polygon points="10,30 72,18 90,48 28,48" fill="#1a2d3d"/><polygon points="28,55 55,55 44,95" fill="#1a2d3d"/></svg>
       </div>
@@ -2038,22 +2042,56 @@ function loadData(key, fallback) {
   } catch(e) { return JSON.parse(JSON.stringify(fallback)); }
 }
 
+// Salva localmente E no Firebase com timestamp para evitar sobrescrita de dados mais novos
 function saveData(key, data) {
-  try { localStorage.setItem('coeso_' + key, JSON.stringify(data)); } catch(e) {}
-  _db.ref('dados/' + key).set(JSON.stringify(data))
-    .catch(e => console.warn('Firebase write error:', e));
+  const ts = Date.now();
+  try {
+    localStorage.setItem('coeso_' + key, JSON.stringify(data));
+    localStorage.setItem('coeso_ts_' + key, String(ts));
+  } catch(e) {}
+  // Salva no Firebase com timestamp embutido
+  _db.ref('dados/' + key).set({ _d: JSON.stringify(data), _ts: ts })
+    .catch(e => {
+      console.warn('Firebase write error (' + key + '):', e);
+      // Avisa o usuário que houve problema — mas os dados estão salvos localmente
+      if (typeof showToast === 'function') {
+        showToast('⚠️ Dados salvos localmente. Use ☁️ Sync Firebase para garantir backup.');
+      }
+    });
 }
 
-// Puxa todos os dados do Firebase para o localStorage antes de iniciar
+// Puxa dados do Firebase APENAS se forem mais recentes que os dados locais
+// Isso evita o bug de dados "sumirem" após falha silenciosa de escrita no Firebase
 async function sincronizarDoFirebase() {
   try {
     const snap = await _db.ref('dados').once('value');
     const todos = snap.val();
     if (!todos) return;
+    let atualizados = 0, ignorados = 0;
     Object.entries(todos).forEach(([key, val]) => {
-      try { localStorage.setItem('coeso_' + key, typeof val === 'string' ? val : JSON.stringify(val)); } catch(e) {}
+      try {
+        let fbData, fbTs;
+        // Novo formato: { _d: "json string", _ts: timestamp }
+        if (val && typeof val === 'object' && '_d' in val) {
+          fbData = val._d;
+          fbTs = Number(val._ts) || 0;
+        } else {
+          // Formato legado (string pura) — sem timestamp confiável
+          fbData = typeof val === 'string' ? val : JSON.stringify(val);
+          fbTs = 0;
+        }
+        const localTs = Number(localStorage.getItem('coeso_ts_' + key) || '0');
+        // Só sobrescreve se Firebase tiver dado igual ou mais recente
+        if (fbTs >= localTs) {
+          localStorage.setItem('coeso_' + key, typeof fbData === 'string' ? fbData : JSON.stringify(fbData));
+          if (fbTs > 0) localStorage.setItem('coeso_ts_' + key, String(fbTs));
+          atualizados++;
+        } else {
+          ignorados++; // local é mais recente — mantém local
+        }
+      } catch(e) {}
     });
-    console.log('✅ Dados sincronizados do Firebase.');
+    console.log(`✅ Firebase→local: ${atualizados} atualizados, ${ignorados} locais mantidos.`);
   } catch(e) {
     console.warn('Firebase sync error:', e);
   }
@@ -2107,9 +2145,12 @@ function garantirGravacoes() {
     { titulo:'GRAVAÇÃO — TALISMÃ 17/07',               tipo:'Audiovisual', subtipo:'Gravacao', status:'Briefing', prioridade:'Alta', prazo:'2026-07-17', clienteExterno:'Talismã',                      cliente:0, endereco:'R. Pedro I, 725 - Centro, Fortaleza - CE, 60035-100', roteiro:'Em andamento', desc:'08h às 11h' },
     // Edições não são garantidas automaticamente — gerenciadas pelo Kaian/admin
   ];
+  // Respeita gravações que foram explicitamente deletadas pelo usuário
+  const _gravDeletadas = loadData('gravacoes_deletadas', []);
   let maxId = (demandas||[]).reduce((m,d) => Math.max(m, d.id||0), 0);
   let mudou = false;
   gravs.forEach(g => {
+    if (_gravDeletadas.includes(g.titulo)) return; // usuário deletou — não re-adiciona
     const idx = (demandas||[]).findIndex(d => d.titulo === g.titulo);
     if (idx === -1) {
       demandas.push({ id: ++maxId, criado_por: 'Eduardo', ...g });
@@ -2122,7 +2163,7 @@ function garantirGravacoes() {
       }
     }
   });
-  if (mudou) saveData('demandas', demandas); // salva em localStorage E Firebase
+  if (mudou) saveData('demandas', demandas);
 }
 let leads         = loadData('leads',         DEMO_LEADS);
 let contasReceber = loadData('receber',       DEMO_RECEBER);
@@ -3771,10 +3812,25 @@ function editarDemanda(id) {
   openModal('modal-demanda');
 }
 
+function _registrarDemandaDeletada(id) {
+  // Se a demanda excluída é uma "gravação garantida", guarda o título
+  // para que garantirGravacoes() não a re-adicione no próximo login
+  const d = demandas.find(x=>x.id===id);
+  if (!d) return;
+  if (d.subtipo === 'Gravacao' || (d.titulo||'').startsWith('GRAVAÇÃO')) {
+    const lista = loadData('gravacoes_deletadas', []);
+    if (!lista.includes(d.titulo)) {
+      lista.push(d.titulo);
+      saveData('gravacoes_deletadas', lista);
+    }
+  }
+}
+
 function excluirDemandaAtual() {
   const id = parseInt(document.getElementById('dem-id').value);
   if (!id) return;
   if (confirm('Excluir esta demanda?')) {
+    _registrarDemandaDeletada(id);
     demandas = demandas.filter(x=>x.id!==id);
     saveData('demandas', demandas);
     closeModal('modal-demanda');
@@ -3829,6 +3885,7 @@ function salvarDemanda() {
 
 function excluirDemanda(id) {
   if (confirm('Excluir esta demanda?')) {
+    _registrarDemandaDeletada(id);
     demandas = demandas.filter(d=>d.id!==id);
     saveData('demandas', demandas);
     renderDemandas();
@@ -7324,8 +7381,8 @@ function _runInit() {
     // Banner topo
     setTimeout(() => {
       const banner = document.createElement('div');
-      banner.innerHTML = `<div style="background:#0d2035;border-bottom:1px solid #1e3448;padding:8px 20px;display:flex;align-items:center;gap:8px;font-size:13px;color:#aee8f5">
-        👥 <b>Modo Colaborador</b> — <span style="color:var(--text2)">Bem-vinda! Acesso operacional da Coeso.</span>
+      banner.innerHTML = `<div style="background:var(--surface);border-bottom:1px solid var(--border);padding:8px 20px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--accent)">
+        👥 <b>Modo Colaborador</b> — <span style="color:var(--text2)">Acesso operacional da Coeso.</span>
       </div>`;
       document.querySelector('.main-content')?.prepend(banner.firstElementChild);
     }, 100);
@@ -7341,7 +7398,7 @@ function _runInit() {
       if (tabVm) tabVm.click();
       // Banner de modo
       const banner = document.createElement('div');
-      banner.innerHTML = `<div style="background:#0d2035;border-bottom:1px solid #1e3448;padding:10px 20px;display:flex;align-items:center;gap:10px;font-size:13px;color:#aee8f5">
+      banner.innerHTML = `<div style="background:var(--surface);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--accent)">
         🎬 <b>Modo Videomaker</b> — <span style="color:var(--text2)">Registre suas diárias e marque quando receber.</span>
       </div>`;
       document.querySelector('#page-financeiro').prepend(banner.firstElementChild);
@@ -7531,6 +7588,49 @@ function renderInicio() {
   const sess   = JSON.parse(sessionStorage.getItem('coeso_login')||'{}');
   const modo   = sess.modo || 'admin';
   const isKaian = sess.user === 'kaian';
+
+  // ── KPI strip (admin only) ───────────────────────────────
+  const kpiStrip = document.getElementById('inicio-kpi-strip');
+  if (kpiStrip) {
+    if (modo === 'admin') {
+      const ativos = (clientes||[]).filter(c=>c.status==='Ativo');
+      const _mrr = ativos.reduce((s,c)=>s+Number(c.valor||0),0);
+      const mesAtual = new Date().toISOString().slice(0,7);
+      const _extras = (jobsExtras||[]).filter(j=>j.mes===mesAtual).reduce((s,j)=>s+Number(j.valor||0),0);
+      const _abertas = (demandas||[]).filter(d=>d.status&&d.status!=='Concluído').length;
+      const _atrasadas = (demandas||[]).filter(d=>{
+        if (!d.prazo||d.status==='Concluído') return false;
+        return new Date(d.prazo+'T00:00:00') < new Date();
+      }).length;
+      const fmtBRL = n => 'R$ ' + n.toLocaleString('pt-BR');
+      kpiStrip.style.display = 'grid';
+      kpiStrip.style.gridTemplateColumns = 'repeat(4,1fr)';
+      kpiStrip.style.gap = '12px';
+      kpiStrip.innerHTML = `
+        <div class="card" style="padding:14px 18px;cursor:pointer" onclick="goTo('financeiro')">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);margin-bottom:6px">MRR</div>
+          <div style="font-size:22px;font-weight:800;color:var(--green)">${fmtBRL(_mrr)}</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px">recorrente mensal</div>
+        </div>
+        <div class="card" style="padding:14px 18px;cursor:pointer" onclick="goTo('financeiro')">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);margin-bottom:6px">Faturamento</div>
+          <div style="font-size:22px;font-weight:800;color:var(--accent)">${fmtBRL(_mrr+_extras)}</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px">MRR + extras</div>
+        </div>
+        <div class="card" style="padding:14px 18px;cursor:pointer" onclick="goTo('clientes')">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);margin-bottom:6px">Clientes ativos</div>
+          <div style="font-size:22px;font-weight:800;color:var(--text)">${ativos.length}</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px">carteira ativa</div>
+        </div>
+        <div class="card" style="padding:14px 18px;cursor:pointer" onclick="goTo('demandas')">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);margin-bottom:6px">Demandas</div>
+          <div style="font-size:22px;font-weight:800;color:${_atrasadas>0?'var(--red)':'var(--text)'}">${_abertas}</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px">${_atrasadas>0?`⚠️ ${_atrasadas} atrasada${_atrasadas>1?'s':''}`:' em aberto'}</div>
+        </div>`;
+    } else {
+      kpiStrip.style.display = 'none';
+    }
+  }
 
   // ── Saudação ────────────────────────────────────────────
   const hora = new Date().getHours();
@@ -7796,7 +7896,7 @@ function carregarNoticiasInicio() {
 
   el.innerHTML = SITES.map((s,i) => `
     <div style="margin-bottom:16px;border-radius:10px;overflow:hidden;border:1px solid ${s.cor}55">
-      <div style="background:#0a1929;padding:6px 12px;display:flex;align-items:center;gap:6px;border-bottom:1px solid ${s.cor}33">
+      <div style="background:var(--surface);padding:6px 12px;display:flex;align-items:center;gap:6px;border-bottom:1px solid ${s.cor}33">
         <span style="width:8px;height:8px;border-radius:50%;background:#ff5a72;display:inline-block"></span>
         <span style="width:8px;height:8px;border-radius:50%;background:#f7c948;display:inline-block"></span>
         <span style="width:8px;height:8px;border-radius:50%;background:#3dd68c;display:inline-block"></span>
@@ -7819,9 +7919,9 @@ function carregarNoticiasInicio() {
   if (!document.getElementById('modal-ref-site')) {
     const m = document.createElement('div');
     m.id = 'modal-ref-site';
-    m.style.cssText = 'display:none;position:fixed;inset:0;z-index:9999;flex-direction:column;background:#060f1a';
+    m.style.cssText = 'display:none;position:fixed;inset:0;z-index:9999;flex-direction:column;background:var(--bg)';
     m.innerHTML = `
-      <div id="modal-ref-bar" style="padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #1e3448;flex-shrink:0;background:#0a1929">
+      <div id="modal-ref-bar" style="padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);flex-shrink:0;background:var(--surface)">
         <span style="width:10px;height:10px;border-radius:50%;background:#ff5a72;display:inline-block"></span>
         <span style="width:10px;height:10px;border-radius:50%;background:#f7c948;display:inline-block"></span>
         <span style="width:10px;height:10px;border-radius:50%;background:#3dd68c;display:inline-block"></span>
