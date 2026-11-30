@@ -778,7 +778,7 @@ function openCliD(id){
     </div>
     ${c.notas?`<div class="ib"><div class="ib-label">Notas</div><div style="font-size:13px;color:var(--text2)">${c.notas}</div></div>`:''}
   `;
-  document.getElementById('m-footer').innerHTML=`<button class="btn btn-secondary" onclick="closeM()">Fechar</button><button class="btn btn-primary" onclick="closeM();showCliForm(getCli('${id}'),'editar')">✏️ Editar</button>`;
+  document.getElementById('m-footer').innerHTML=`<button class="btn btn-secondary" onclick="closeM()">Fechar</button><button class="btn btn-primary" onclick="showCliForm(getCli('${id}'),'editar');openMBox()">✏️ Editar</button>`;
   openMBox();
 }
 
